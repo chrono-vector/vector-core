@@ -1,6 +1,6 @@
 # VECTOR
 
-**Public VECTOR v0 Reference Candidate — Owner-authorized initial publication**
+**Current Public Reference:** [VECTOR Public Reference v0.1](PUBLIC_REFERENCE_V0_1.md) (`v0.1.0`)
 
 This repository is the sanitized Public VECTOR v0 reference tree authorized for publication on 2026-08-21. It is a public reference architecture. It is **not** operational authorization.
 
@@ -93,6 +93,7 @@ Human/Owner authorization ≠ machine validation
 
 | Document | Role |
 | --- | --- |
+| [`PUBLIC_REFERENCE_V0_1.md`](PUBLIC_REFERENCE_V0_1.md) | Current Public Reference (`v0.1.0`) |
 | [`PUBLIC_RELEASE_BASELINE_2026-08-21.md`](PUBLIC_RELEASE_BASELINE_2026-08-21.md) | Current Public Baseline |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Current public reference path |
 | [`BOUNDARIES_AND_NONCLAIMS.md`](BOUNDARIES_AND_NONCLAIMS.md) | What this package must not be read as |
