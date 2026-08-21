@@ -32,6 +32,14 @@ It includes:
 - synthetic fixtures and examples
 - a pointer to already-public Weaver Forge VECTOR Package Ingress v0
 
+## Problem this architecture addresses
+
+VECTOR separates what was observed from what was interpreted, what was structurally verified from what was authorized, and what may be replayed from what may be executed.
+
+The architecture is designed to prevent machine validation from silently becoming human authority.
+
+VECTOR's value is not that every underlying concept is new. Its distinctive contribution is the integrated boundary architecture: observation, interpretation, verification, replay eligibility, handoff, and execution authority remain explicitly separated so that validation never silently becomes truth, Evidence admission, or execution authority.
+
 ## What this repository is not
 
 - **NOT** operational authorization of any kind
@@ -47,6 +55,14 @@ It includes:
 - **NOT** a redistribution of ERA dumps, real handoff ZIPs, real Ingress results, or Owner authorization artifacts
 
 Real operational artifacts are **intentionally excluded**.
+
+## How organizations can use this reference
+
+Organizations can use the public reference architecture as a transparent technical foundation while keeping operational Evidence, private workflows, enterprise integrations, and customer-specific controls separately governed.
+
+Apache-2.0 on this Public Core is a **reuse license**. It does **not** transfer copyright ownership. It does **not** prevent paid implementation, enterprise integration, managed hosting, compliance-oriented services, custom policy/verification tooling, private operational extensions, SLA/support, or enterprise contracts. Those remain separately governed.
+
+This repository does **not** offer certification, legal compliance, regulatory approval, guaranteed safety, truth verification, or automatic Evidence admission. Public VECTOR v0 is a reference, not an operational release.
 
 ## License
 

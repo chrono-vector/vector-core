@@ -41,6 +41,16 @@ A separately authorized satellite license-alignment wave later recorded:
 
 This repository still does **not** relicense those surfaces. Read each repository's own `LICENSE` / `LICENSE_SCOPE.md` / `NOTICE`.
 
+## Reuse, copyright, and separately governed work
+
+Apache-2.0 on this Public Core is a reuse license. It does **not** transfer copyright ownership.
+
+Public Core being Apache-2.0 does **not** prevent separately governed paid implementation, enterprise integration, managed hosting, compliance-oriented services, custom policy/verification tooling, private operational extensions, SLA/support, or enterprise contracts.
+
+That grant still does **not** license real Evidence, real Replay outputs, real Witness packages, Owner operational authorization, CAD, ERA, private `vector-project`, Chronicle `signals/**`, or Weaver historical/evidence/third-party/human-identity material.
+
+Do not read this file as adding custom restrictions to Apache-2.0. The grant remains the Apache License 2.0 text in `LICENSE`.
+
 ## Classification used in `PUBLIC_EXPORT_MANIFEST.json`
 
 | Class | Meaning in this published tree |
