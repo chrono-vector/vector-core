@@ -93,6 +93,7 @@ Human/Owner authorization ≠ machine validation
 
 | Document | Role |
 | --- | --- |
+| [`PUBLIC_RELEASE_BASELINE_2026-08-21.md`](PUBLIC_RELEASE_BASELINE_2026-08-21.md) | Current Public Baseline |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Current public reference path |
 | [`BOUNDARIES_AND_NONCLAIMS.md`](BOUNDARIES_AND_NONCLAIMS.md) | What this package must not be read as |
 | [`COMPONENT_MAP.md`](COMPONENT_MAP.md) | Component roles |
