@@ -63,4 +63,4 @@ Every included file has a rights classification in `PUBLIC_EXPORT_MANIFEST.json`
 
 Files classified `RIGHTS_UNCLEAR_DO_NOT_EXPORT` or `PRIVATE_OPERATIONAL_DO_NOT_EXPORT` are absent.
 
-This Public VECTOR repository is licensed Apache-2.0. That grant applies to this repository only and does not automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`. See `LICENSE` and `LICENSE_DECISION.md`.
+This Public VECTOR repository is licensed Apache-2.0. That grant applies to this repository only and does not automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`. Those public satellites later received their own Owner license decisions, with Chronicle `signals/**` and Weaver historical/evidence/third-party material remaining outside Apache-2.0. See `LICENSE` and `LICENSE_DECISION.md`.

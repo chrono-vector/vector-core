@@ -6,6 +6,8 @@ This repository is the sanitized Public VECTOR v0 reference tree authorized for 
 
 ## What this repository is
 
+VECTOR is an independently developed reference architecture that integrates established ideas in provenance, human oversight, deterministic validation, decision tracing, replay, and execution governance into a distinctive end-to-end boundary model. It does **not** claim to have invented those individual concepts, and this publication is **not** a world-first or patent-novelty claim.
+
 A compact, sanitized reference for the current VECTOR research architecture:
 
 ```text
@@ -50,7 +52,7 @@ Real operational artifacts are **intentionally excluded**.
 
 This Public VECTOR v0 repository is licensed under the **Apache License 2.0**. See [`LICENSE`](LICENSE).
 
-The Owner selected Apache-2.0 for this fresh Public VECTOR repository on 2026-08-21. That decision applies to this repository only. It does **not** automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`. See [`LICENSE_DECISION.md`](LICENSE_DECISION.md).
+The Owner selected Apache-2.0 for this fresh Public VECTOR repository on 2026-08-21. That decision applies to this repository only. It does **not** automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`. Those surfaces later received their own Owner license decisions: Weaver Forge Public Core and Runtime Governance Public documents are Apache-2.0 (Weaver with documented exclusions); Chronicle framework/reference material is Apache-2.0 while `signals/**` remains public but excluded from Apache-2.0 by default. CAD, ERA, and private `vector-project` remain private / separately governed. See [`LICENSE_DECISION.md`](LICENSE_DECISION.md).
 
 Third-party runtime dependency (not vendored): `jsonschema` (MIT). See [`NOTICE`](NOTICE).
 
@@ -98,6 +100,15 @@ python -m pytest
 Expected: JSON parse of included schemas, synthetic Decision Trace construction, CAD synthetic intake tests, and import checks. These tests do **not** run real replay, real Ingress, or real Witness execution.
 
 CAD satellite tests live under `cad/tests/` and use only the in-tree synthetic fixture `cad-vortex-v1-canonical-fixture`.
+
+## Related public VECTOR surfaces
+
+| Surface | Public role |
+| --- | --- |
+| This repository ([vector-core](https://github.com/chrono-vector/vector-core)) | Sanitized Public VECTOR v0 **reference**. Not operational authorization. |
+| [`vector-runtime-governance`](https://github.com/chrono-vector/vector-runtime-governance) | Public constitutional / orientation surface. Does not execute. |
+| [`weaver-forge`](https://github.com/chrono-vector/weaver-forge) | Community receipts **and** VECTOR Package Ingress v0 (read-only). Public Core Apache-2.0 with documented exclusions. |
+| [`vector-signal-chronicle`](https://github.com/chrono-vector/vector-signal-chronicle) | Observation chronicle. Framework Apache-2.0; `signals/**` public but excluded from Apache-2.0 by default. |
 
 ## Weaver Ingress (already public; not duplicated here)
 

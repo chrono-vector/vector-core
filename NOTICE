@@ -33,5 +33,8 @@ integrations/weaver/weaver_vector_ingress_result_v0.json is a
 byte-identical copy of an already-public Owner-authored schema from
 weaver-forge. Redistribution of that copy in this repository is under
 Apache-2.0 as Owner-controlled material in this Public VECTOR tree.
-This does not relicense the weaver-forge repository, which remains
-separately governed pending later satellite license alignment.
+This does not relicense the weaver-forge repository. Weaver Forge later
+licensed Owner-controlled Public Core material Apache-2.0 with documented
+exclusions in that repository's LICENSE_SCOPE.md. Historical evidence,
+third-party material, human witness, identity, and operational
+authorization remain excluded there.

@@ -13,18 +13,33 @@ This file is a historical/publication decision record. It is not a substitute fo
 - This decision licenses the sanitized Public VECTOR v0 reference tree in this repository under Apache-2.0.
 - It does **not** automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`.
 - Copied/redistributed material in this tree is included only where the Owner has licensing authority and the material is compatible with Apache-2.0.
-- Satellite repositories remain separately governed pending later Owner decisions.
+- Satellite repositories remain separately governed by their own license files. This repository's Apache-2.0 grant does not automatically relicense them.
 
-## What remains separately governed
+## What remained separately governed at this publication
 
 | Surface | Standing after this publication |
 | --- | --- |
 | private `vector-project` | remains PRIVATE; not relicensed by this repository |
 | `cad-vortex` satellite repository | remains PRIVATE; the path-independent copy in this tree is licensed here only |
-| `weaver-forge` | remains separately governed; SPDX alignment deferred |
-| `vector-runtime-governance` | remains separately governed; SPDX alignment deferred |
-| `vector-signal-chronicle` | remains separately governed; `signals/` is not included here |
+| `weaver-forge` | separately governed; SPDX alignment was deferred at this publication |
+| `vector-runtime-governance` | separately governed; SPDX alignment was deferred at this publication |
+| `vector-signal-chronicle` | separately governed; `signals/` is not included here |
 | ERA (`external-research-archive`) | remains PRIVATE; dumps are not included |
+
+## Later satellite standing (2026-08-21)
+
+A separately authorized satellite license-alignment wave later recorded:
+
+| Surface | Current public license standing |
+| --- | --- |
+| `weaver-forge` | Apache-2.0 for `WEAVER_FORGE_PUBLIC_CORE`; historical evidence / third-party / human witness / identity / operational authorization excluded (`LICENSE_SCOPE.md`) |
+| `vector-runtime-governance` | Apache-2.0 for Owner-authored documents in that repository |
+| `vector-signal-chronicle` | Apache-2.0 for Owner-authored framework/reference material; `signals/**` remains public but excluded from Apache-2.0 by default |
+| `cad-vortex` satellite | remains PRIVATE |
+| ERA | remains PRIVATE |
+| private `vector-project` | remains PRIVATE |
+
+This repository still does **not** relicense those surfaces. Read each repository's own `LICENSE` / `LICENSE_SCOPE.md` / `NOTICE`.
 
 ## Classification used in `PUBLIC_EXPORT_MANIFEST.json`
 

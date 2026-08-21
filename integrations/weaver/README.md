@@ -25,7 +25,7 @@ This repository **does not** duplicate the Weaver repository and does **not** re
 
 Public default: run the in-repo synthetic unittest. A real ZIP path is optional Owner-local integration only and is **not** required to understand this public reference.
 
-The copied result schema remains Owner-authored material from already-public `weaver-forge`. Redistribution of that copy in this Public VECTOR tree is under Apache-2.0 as Owner-controlled material here. The `weaver-forge` repository itself remains separately governed.
+The copied result schema remains Owner-authored material from already-public `weaver-forge`. Redistribution of that copy in this Public VECTOR tree is under Apache-2.0 as Owner-controlled material here. The `weaver-forge` repository remains a separate public surface. Its Owner-controlled Public Core is Apache-2.0 with documented exclusions; this pointer does not relicense excluded Weaver material.
 
 ## Nonclaims
 
