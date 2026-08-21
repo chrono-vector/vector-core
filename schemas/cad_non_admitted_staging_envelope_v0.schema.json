@@ -1,0 +1,251 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/cad_non_admitted_staging_envelope_v0.schema.json",
+  "title": "VECTOR CAD Non-Admitted Staging Envelope v0",
+  "description": "AI_Lab-local, machine-generated, non-admitted, nonauthorizing JSON Schema (draft-07) for one in-memory CAD→staging envelope. Schema identity: cad_non_admitted_staging_envelope_v0 / schema_version 0. This envelope is a non-admitted AI_Lab-local machine staging artifact only; it is not a Chronicle record, not Observer approval, not validation admission, not verified evidence, not publication, not execution authority, and not Stage 6. Schema-valid does NOT mean Chronicle admission, evidence admission, provenance verification, human promotion, positive compatibility, BRIDGE_ADMISSIBLE, or execution. IG-02-B disposition is frozen at COMPATIBILITY_NOT_ESTABLISHED and remains non-positive. bridge_posture is frozen at BRIDGE_INADMISSIBLE. source_only fields are CAD facts copied as presented; they are not Chronicle field names and are not verified. This schema does NOT admit Chronicle material, write filesystem staging, authorize a writer, or enter Stage 6.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "machine_generated",
+    "staging_locus",
+    "staging_non_admission",
+    "chronicle_admitted",
+    "bridge_posture",
+    "ig02_b",
+    "source_only",
+    "non_admission",
+    "contract_note",
+    "staging_content_sha256"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cad_non_admitted_staging_envelope_v0",
+      "description": "Executable schema identity for this AI_Lab-local non-admitted staging envelope only. Not a Chronicle schema."
+    },
+    "schema_version": {
+      "const": 0,
+      "description": "Artifact schema_version. Integer 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "CADNonAdmittedStagingEnvelope",
+      "description": "Structural class of one non-admitted AI_Lab-local staging envelope. Not a Chronicle record. Not Observer approval. Not execution permission."
+    },
+    "machine_generated": {
+      "const": true,
+      "description": "This envelope is machine-generated. Machine generation is not Chronicle admission and not human promotion."
+    },
+    "staging_locus": {
+      "const": "AI_Lab",
+      "description": "Staging locus is AI_Lab-local. Not Chronicle-local inbox/staging. Not a separate bridge repository."
+    },
+    "staging_non_admission": {
+      "const": true,
+      "description": "Frozen non-admission flag. Staging is never Chronicle admission."
+    },
+    "chronicle_admitted": {
+      "const": false,
+      "description": "Frozen. This envelope never admits a Chronicle record."
+    },
+    "bridge_posture": {
+      "const": "BRIDGE_INADMISSIBLE",
+      "description": "Frozen CAD/bridge posture preserved unchanged. This envelope never emits BRIDGE_ADMISSIBLE."
+    },
+    "ig02_b": {
+      "$ref": "#/definitions/ig02_b"
+    },
+    "source_only": {
+      "$ref": "#/definitions/source_only"
+    },
+    "non_admission": {
+      "$ref": "#/definitions/non_admission"
+    },
+    "contract_note": {
+      "const": "This is a non-admitted AI_Lab-local machine staging artifact only; it is not a Chronicle record, not Observer approval, not validation admission, not verified evidence, not publication, not execution authority, and not Stage 6.",
+      "description": "Human-readable non-admission contract note. Presence of this note is not admission, approval, verification, or execution."
+    },
+    "staging_content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of canonical JSON of this envelope excluding the staging_content_sha256 field itself. Content address only. Not archive authenticity. Not Chronicle identity. Not verified provenance."
+    }
+  },
+  "definitions": {
+    "ig02_b": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Exact accepted IG-02-B fail-closed result carried as a non-positive SOURCE-ONLY fact. COMPATIBILITY_NOT_ESTABLISHED is not COMPATIBLE, ELIGIBLE, ADMITTED, FORWARDABLE, APPROVED, or VERIFIED.",
+      "required": ["disposition", "reasons"],
+      "properties": {
+        "disposition": {
+          "const": "COMPATIBILITY_NOT_ESTABLISHED",
+          "description": "Exact IG-02-B disposition. Non-positive. Not write authority. Not Chronicle admission."
+        },
+        "reasons": {
+          "const": ["no_positive_compatibility_rule"],
+          "description": "Exact IG-02-B reasons. The absence of a positive compatibility rule is not a positive compatibility result."
+        }
+      }
+    },
+    "non_admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Machine-inspectable nonclaim block. All flags are const false. They authorize nothing those statements forbid.",
+      "required": [
+        "is_chronicle_record",
+        "is_observer_approval",
+        "is_validation_admission",
+        "is_verified_evidence",
+        "is_publication",
+        "is_execution_authority",
+        "is_stage6"
+      ],
+      "properties": {
+        "is_chronicle_record": {
+          "const": false
+        },
+        "is_observer_approval": {
+          "const": false
+        },
+        "is_validation_admission": {
+          "const": false
+        },
+        "is_verified_evidence": {
+          "const": false
+        },
+        "is_publication": {
+          "const": false
+        },
+        "is_execution_authority": {
+          "const": false
+        },
+        "is_stage6": {
+          "const": false
+        }
+      }
+    },
+    "source_only": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Bounded SOURCE-ONLY copies of CAD facts that actually exist on the candidate. Copied fields are CAD facts as presented. They are not Chronicle field names, not verified, and not admitted. Absent optional CAD fields are not invented.",
+      "required": [
+        "schema_version",
+        "admissibility_label",
+        "admissibility_posture",
+        "lineage"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "cad-vortex-observation-candidate-v2",
+          "description": "CAD schema identity only. Not a Chronicle schema version. M1 v0 supports only this CAD candidate version."
+        },
+        "normalization_version": {
+          "type": "string",
+          "description": "Frozen CAD normalize identity if present. Not Chronicle normalization."
+        },
+        "observation_candidate_id": {
+          "type": ["string", "null"],
+          "description": "CAD source identity only if present. Not a Chronicle ID."
+        },
+        "raw_sha256": {
+          "type": ["string", "null"],
+          "description": "Presented digest only if present. Not a verified archive hash. Not provenance verification."
+        },
+        "source_type": {
+          "type": ["string", "null"],
+          "description": "CAD source-type fact only if present. Not Chronicle Source."
+        },
+        "source_reference": {
+          "type": ["string", "null"],
+          "description": "CAD local/source reference only if present. Not a trusted public URL. Not Chronicle source identity."
+        },
+        "raw_reference": {
+          "description": "CAD raw-reference fact only if present, including null. Not raw-archive import into Chronicle.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {"type": ["string", "null"]},
+                "source_reference": {"type": ["string", "null"]},
+                "byte_length": {"type": ["integer", "null"]}
+              }
+            }
+          ]
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "CAD provenance filename and/or presented-byte length only when those keys exist. Not Chronicle canonical filename. Not archive verification.",
+          "properties": {
+            "original_filename": {"type": ["string", "null"]},
+            "byte_length": {"type": ["integer", "null"]}
+          }
+        },
+        "observed_at": {
+          "type": ["string", "null"],
+          "description": "CAD source-provided timestamp only when already present. Never invented. Not Chronicle record time."
+        },
+        "ingested_at": {
+          "type": ["string", "null"],
+          "description": "CAD source-provided timestamp only when already present. Never invented. Not Chronicle record time."
+        },
+        "admissibility_label": {
+          "const": "accepted-for-structured-observation",
+          "description": "CAD structural label only. SOURCE-ONLY. Not Observer Status, not approval, not Chronicle eligibility."
+        },
+        "admissibility_posture": {
+          "const": "BRIDGE_INADMISSIBLE",
+          "description": "CAD posture only. Preserved unchanged. Not a Chronicle field. Not Execution Control Bridge activation."
+        },
+        "observation_posture": {
+          "type": ["string", "null"],
+          "description": "CAD observation posture only if present. Not Chronicle interpretation."
+        },
+        "lineage": {
+          "$ref": "#/definitions/claimed_lineage"
+        },
+        "normalized_payload_reference": {
+          "description": "Copied only as its actual CAD value when present, including null. Not a payload body. Not invented content."
+        }
+      }
+    },
+    "claimed_lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Claimed / unverified CAD era_claimed lineage facts only. Not ERA verification. kind may not be elevated to verified.",
+      "required": [
+        "kind",
+        "era_inventory_ref",
+        "era_source_dump_id",
+        "era_relative_path",
+        "era_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "era_claimed",
+          "description": "Claimed lineage kind only. era_verified / verified kinds are not authorized."
+        },
+        "era_inventory_ref": {
+          "type": "string",
+          "description": "Claimed ERA inventory ref as presented by CAD. Not live ERA row existence."
+        },
+        "era_source_dump_id": {
+          "type": "string",
+          "description": "Claimed ERA source-dump id as presented by CAD. Not archive authenticity."
+        },
+        "era_relative_path": {
+          "type": "string",
+          "description": "Claimed ERA relative path as presented by CAD. Not filesystem access."
+        },
+        "era_sha256": {
+          "type": "string",
+          "description": "Claimed ERA digest as presented by CAD. Not verified provenance."
+        }
+      }
+    }
+  }
+}

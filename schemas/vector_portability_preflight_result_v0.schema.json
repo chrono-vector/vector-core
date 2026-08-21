@@ -1,0 +1,215 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_portability_preflight_result_v0.schema.json",
+  "title": "VECTOR Destination Portability Preflight Result v0",
+  "description": "AI_Lab-local, structural, in-memory JSON Schema (draft-07) for one VECTOR Destination Portability Preflight Result v0. Schema identity: vector-portability-preflight-result-v0 / schema_version 0. PORTABILITY_READY is not restore authorization, execution authority, evidence admission, truth verification, Weaver invocation, or Stage 6. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "preflight_result_id",
+    "locator",
+    "manifest_id",
+    "disposition",
+    "stop",
+    "checks",
+    "reasons",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authorized",
+    "restore_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered",
+    "network_used",
+    "source_mutated",
+    "git_mutated",
+    "copied",
+    "restored"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-portability-preflight-result-v0",
+      "description": "Executable schema identity for this Destination Portability Preflight Result v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_portability_preflight_result",
+      "description": "Structural class of one read-only destination portability preflight result. Not restore permission. Not execution permission."
+    },
+    "preflight_result_id": {
+      "type": "string",
+      "pattern": "^vpp-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-portability-preflight-result-local-v0:vpp-v0-[0-9a-f]{32}$",
+      "description": "Stable in-memory result locator. Does not encode a machine-specific absolute path."
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^vpm-v0-[0-9a-f]{32}$",
+      "description": "Portability Manifest v0 identity that was evaluated."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "PORTABILITY_READY",
+        "PORTABILITY_HOLD",
+        "PORTABILITY_REJECT"
+      ],
+      "description": "Bounded destination disposition. PORTABILITY_READY still requires human authorization. No automatic repair, copy, or restore."
+    },
+    "stop": {
+      "type": "string",
+      "minLength": 1,
+      "description": "When disposition is PORTABILITY_READY, stop is HUMAN AUTHORIZATION STILL REQUIRED. Otherwise stop equals disposition."
+    },
+    "checks": { "$ref": "#/definitions/checks" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Fail-closed diagnostic reasons. Empty when every required check passed."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Frozen limitations of Destination Portability Preflight v0."
+    },
+    "non_claims": { "$ref": "#/definitions/non_claims" },
+    "truth_verified": {
+      "const": false,
+      "description": "A portability preflight result cannot certify external truth."
+    },
+    "evidence_admitted": {
+      "const": false,
+      "description": "A portability preflight result cannot admit evidence."
+    },
+    "execution_authorized": {
+      "const": false,
+      "description": "A portability preflight result cannot authorize execution."
+    },
+    "restore_authorized": {
+      "const": false,
+      "description": "A portability preflight result cannot authorize restore."
+    },
+    "weaver_invocation_authorized": {
+      "const": false,
+      "description": "A portability preflight result cannot authorize Weaver invocation."
+    },
+    "stage6_entered": {
+      "const": false,
+      "description": "A portability preflight result cannot enter Stage 6."
+    },
+    "network_used": {
+      "const": false,
+      "description": "Destination Portability Preflight v0 cannot use the network."
+    },
+    "source_mutated": {
+      "const": false,
+      "description": "Destination Portability Preflight v0 cannot mutate source artifacts."
+    },
+    "git_mutated": {
+      "const": false,
+      "description": "Destination Portability Preflight v0 cannot mutate Git."
+    },
+    "copied": {
+      "const": false,
+      "description": "Destination Portability Preflight v0 cannot copy files."
+    },
+    "restored": {
+      "const": false,
+      "description": "Destination Portability Preflight v0 cannot restore files."
+    }
+  },
+  "definitions": {
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_existence",
+        "repository_identity",
+        "repository_commit_pin",
+        "artifact_existence",
+        "artifact_content_address",
+        "artifact_id",
+        "artifact_schema",
+        "logical_registry_mapping",
+        "canonical_record_existence",
+        "path_mapping_semantic_separation",
+        "identity_collision",
+        "required_file_readability",
+        "artifact_byte_identity",
+        "stage6_exclusion",
+        "execution_unauthorized"
+      ],
+      "properties": {
+        "repository_existence": { "$ref": "#/definitions/check" },
+        "repository_identity": { "$ref": "#/definitions/check" },
+        "repository_commit_pin": { "$ref": "#/definitions/check" },
+        "artifact_existence": { "$ref": "#/definitions/check" },
+        "artifact_content_address": { "$ref": "#/definitions/check" },
+        "artifact_id": { "$ref": "#/definitions/check" },
+        "artifact_schema": { "$ref": "#/definitions/check" },
+        "logical_registry_mapping": { "$ref": "#/definitions/check" },
+        "canonical_record_existence": { "$ref": "#/definitions/check" },
+        "path_mapping_semantic_separation": { "$ref": "#/definitions/check" },
+        "identity_collision": { "$ref": "#/definitions/check" },
+        "required_file_readability": { "$ref": "#/definitions/check" },
+        "artifact_byte_identity": { "$ref": "#/definitions/check" },
+        "stage6_exclusion": { "$ref": "#/definitions/check" },
+        "execution_unauthorized": { "$ref": "#/definitions/check" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "matched"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "hold", "reject"]
+        },
+        "matched": { "type": "boolean" }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "portability_ready_is_not_restore_authorization",
+        "portability_ready_is_not_execution_authority",
+        "does_not_admit_evidence",
+        "does_not_verify_truth",
+        "does_not_copy_files",
+        "does_not_restore",
+        "does_not_invoke_weaver",
+        "does_not_enter_stage6",
+        "does_not_use_network",
+        "does_not_mutate_git"
+      ],
+      "properties": {
+        "portability_ready_is_not_restore_authorization": { "const": true },
+        "portability_ready_is_not_execution_authority": { "const": true },
+        "does_not_admit_evidence": { "const": true },
+        "does_not_verify_truth": { "const": true },
+        "does_not_copy_files": { "const": true },
+        "does_not_restore": { "const": true },
+        "does_not_invoke_weaver": { "const": true },
+        "does_not_enter_stage6": { "const": true },
+        "does_not_use_network": { "const": true },
+        "does_not_mutate_git": { "const": true }
+      }
+    }
+  }
+}

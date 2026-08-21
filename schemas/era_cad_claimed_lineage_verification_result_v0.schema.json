@@ -1,0 +1,249 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/era_cad_claimed_lineage_verification_result_v0.schema.json",
+  "title": "VECTOR ERA→CAD Claimed-Lineage Correspondence Result v0",
+  "description": "AI_Lab-local, structural, nonauthorizing JSON Schema (draft-07) for one in-memory ERA→CAD claimed-lineage correspondence result. Schema identity: era_cad_claimed_lineage_verification_result_v0 / schema_version 0. PRESENTED_RECORD_CORRESPONDENCE_PASSED means only that caller-supplied source bytes, caller-supplied ERA inventory-record identity/hash, caller-supplied CAD raw hash, and caller-supplied CAD era_claimed lineage fields are mutually consistent under this in-memory check. Schema-valid does NOT mean live ERA row existence, ERA authenticity, ERA truth, review/admission, Chronicle admission, provenance verified, bridge admissible, CAD ingestion, execution, or Stage 6. This schema does NOT admit ERA, mutate CAD, verify provenance, or authorize a bridge. bridge_posture is frozen at BRIDGE_INADMISSIBLE. verified is not an authorized positive field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "disposition",
+    "checks",
+    "bridge_posture",
+    "not_checked",
+    "non_claims",
+    "presented"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "era_cad_claimed_lineage_verification_result_v0",
+      "description": "Executable schema identity for this AI_Lab-local correspondence result only."
+    },
+    "schema_version": {
+      "const": 0,
+      "description": "Artifact schema_version. Integer 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "ERACADClaimedLineageCorrespondenceResult",
+      "description": "Structural class of one presented-record correspondence result. Not provenance verification. Not ERA admission. Not CAD mutation. Not execution permission."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "MALFORMED_INVENTORY_RECORD",
+        "MALFORMED_CAD_LINEAGE",
+        "IDENTITY_INCONSISTENT",
+        "HASH_MISMATCH",
+        "CORRESPONDENCE_NOT_ESTABLISHED",
+        "PRESENTED_RECORD_CORRESPONDENCE_PASSED"
+      ],
+      "description": "Fail-closed correspondence disposition. VERIFIED, ERA_VERIFIED, PROVENANCE_VERIFIED, ADMITTED, BRIDGE_ADMISSIBLE, FORWARDABLE, EXECUTABLE, and AUTHORIZED are not authorized values."
+    },
+    "checks": {
+      "$ref": "#/definitions/checks"
+    },
+    "bridge_posture": {
+      "const": "BRIDGE_INADMISSIBLE",
+      "description": "Frozen bridge posture. This result never establishes BRIDGE_ADMISSIBLE."
+    },
+    "not_checked": {
+      "const": [
+        "live ERA manifest row existence",
+        "ERA Git commit provenance",
+        "ERA filesystem source path",
+        "ERA review_status authority",
+        "source archive authenticity",
+        "Chronicle evidence admission",
+        "CAD runtime ingestion",
+        "CAD persistence",
+        "execution authority",
+        "Stage 6"
+      ],
+      "description": "Planes this correspondence check does not examine. Presence of this list is not a deferred positive check."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    },
+    "presented": {
+      "$ref": "#/definitions/presented"
+    }
+  },
+  "definitions": {
+    "check_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "failed", "not_checked"]
+        }
+      },
+      "description": "Bounded check outcome. Not provenance verification. Not execution permission."
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "era_inventory_record_shape",
+        "cad_lineage_shape",
+        "inventory_id_correspondence",
+        "source_dump_id_correspondence",
+        "relative_path_correspondence",
+        "source_bytes_sha256",
+        "source_bytes_era_hash",
+        "source_bytes_cad_lineage_hash",
+        "source_bytes_cad_raw_hash",
+        "era_hash_cad_lineage_hash",
+        "era_hash_cad_raw_hash",
+        "cad_lineage_hash_cad_raw_hash",
+        "bridge_posture_preserved"
+      ],
+      "properties": {
+        "era_inventory_record_shape": {
+          "$ref": "#/definitions/check_record"
+        },
+        "cad_lineage_shape": {
+          "$ref": "#/definitions/check_record"
+        },
+        "inventory_id_correspondence": {
+          "$ref": "#/definitions/check_record"
+        },
+        "source_dump_id_correspondence": {
+          "$ref": "#/definitions/check_record"
+        },
+        "relative_path_correspondence": {
+          "$ref": "#/definitions/check_record"
+        },
+        "source_bytes_sha256": {
+          "$ref": "#/definitions/check_record"
+        },
+        "source_bytes_era_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "source_bytes_cad_lineage_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "source_bytes_cad_raw_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "era_hash_cad_lineage_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "era_hash_cad_raw_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "cad_lineage_hash_cad_raw_hash": {
+          "$ref": "#/definitions/check_record"
+        },
+        "bridge_posture_preserved": {
+          "$ref": "#/definitions/check_record"
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "does_not_claim_live_era_row_existence",
+        "does_not_claim_era_authenticity",
+        "does_not_claim_era_truth",
+        "does_not_claim_review_admission",
+        "does_not_claim_chronicle_admission",
+        "does_not_claim_provenance_verified",
+        "does_not_claim_bridge_admissible",
+        "does_not_claim_execution",
+        "does_not_claim_stage6",
+        "does_not_modify_cad",
+        "does_not_modify_era"
+      ],
+      "properties": {
+        "does_not_claim_live_era_row_existence": {
+          "const": true
+        },
+        "does_not_claim_era_authenticity": {
+          "const": true
+        },
+        "does_not_claim_era_truth": {
+          "const": true
+        },
+        "does_not_claim_review_admission": {
+          "const": true
+        },
+        "does_not_claim_chronicle_admission": {
+          "const": true
+        },
+        "does_not_claim_provenance_verified": {
+          "const": true
+        },
+        "does_not_claim_bridge_admissible": {
+          "const": true
+        },
+        "does_not_claim_execution": {
+          "const": true
+        },
+        "does_not_claim_stage6": {
+          "const": true
+        },
+        "does_not_modify_cad": {
+          "const": true
+        },
+        "does_not_modify_era": {
+          "const": true
+        }
+      }
+    },
+    "presented": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caller-supplied identity/hash values recorded for inspectability only. Not live archive origin. Not ERA authenticity. Not CAD ingestion.",
+      "required": [
+        "era_inventory_id",
+        "era_source_dump_id",
+        "era_relative_path",
+        "era_sha256",
+        "cad_era_inventory_ref",
+        "cad_era_source_dump_id",
+        "cad_era_relative_path",
+        "cad_era_sha256",
+        "cad_raw_sha256",
+        "source_bytes_sha256"
+      ],
+      "properties": {
+        "era_inventory_id": {
+          "type": ["string", "null"]
+        },
+        "era_source_dump_id": {
+          "type": ["string", "null"]
+        },
+        "era_relative_path": {
+          "type": ["string", "null"]
+        },
+        "era_sha256": {
+          "type": ["string", "null"]
+        },
+        "cad_era_inventory_ref": {
+          "type": ["string", "null"]
+        },
+        "cad_era_source_dump_id": {
+          "type": ["string", "null"]
+        },
+        "cad_era_relative_path": {
+          "type": ["string", "null"]
+        },
+        "cad_era_sha256": {
+          "type": ["string", "null"]
+        },
+        "cad_raw_sha256": {
+          "type": ["string", "null"]
+        },
+        "source_bytes_sha256": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+VECTOR Public v0 Reference
+Copyright 2026 chrono-vector
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file in the repository root.
+
+This NOTICE is informational. It does not modify the License.
+
+This file distinguishes:
+
+1. Repository material in this Public VECTOR tree, licensed Apache-2.0
+   by the Repository Owner for this repository only.
+2. Third-party runtime dependency notices. Those packages are not
+   vendored in this tree. An MIT-licensed dependency does not by itself
+   require the Apache NOTICE mechanism; this section is retained only
+   as attribution.
+
+---------------------------------------------------------------------------
+Third-party runtime dependency (not vendored source)
+---------------------------------------------------------------------------
+
+jsonschema
+Typical SPDX: MIT
+This repository does not copy jsonschema source.
+Install via requirements-dev.txt when running tests that exercise
+IG-05-A structural verification.
+
+---------------------------------------------------------------------------
+Copied schema provenance
+---------------------------------------------------------------------------
+
+integrations/weaver/weaver_vector_ingress_result_v0.json is a
+byte-identical copy of an already-public Owner-authored schema from
+weaver-forge. Redistribution of that copy in this repository is under
+Apache-2.0 as Owner-controlled material in this Public VECTOR tree.
+This does not relicense the weaver-forge repository, which remains
+separately governed pending later satellite license alignment.

@@ -1,0 +1,313 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_replay_contract_v0.schema.json",
+  "title": "VECTOR Replay Contract v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one VECTOR Replay Contract v0. Schema identity: vector-replay-contract-v0 / schema_version 0. Replay Contract v0 defines what a replay would mean and what must match; it does not authorize or execute that replay. Schema-valid does NOT mean replay-eligible in the operational sense, replay-authorized, truth-verified, evidence-admitted, Weaver-authorized, or executable. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "replay_contract_id",
+    "locator",
+    "decision_trace_id",
+    "decision_trace_content_sha256",
+    "verification_result_reference",
+    "repository_pins",
+    "replay_scope",
+    "comparison_contract",
+    "eligibility_prerequisites",
+    "authority",
+    "limitations",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-replay-contract-v0",
+      "description": "Executable schema identity for this Replay Contract v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_replay_contract",
+      "description": "Structural class of one explicit replay contract. Not replay execution. Not replay authorization."
+    },
+    "replay_contract_id": {
+      "type": "string",
+      "pattern": "^vrc-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-replay-contract-local-v0:vrc-v0-[0-9a-f]{32}$",
+      "description": "Stable local contract locator. Identifies one immutable contract. Does not encode a machine-specific absolute path. Resolution requires an explicit contract_root."
+    },
+    "decision_trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recorded Decision Trace identity. Not sufficient by itself to bind exact trace content."
+    },
+    "decision_trace_content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonical JSON representation of the Decision Trace. Binds the contract to exact trace content."
+    },
+    "verification_result_reference": {
+      "$ref": "#/definitions/verification_result_reference"
+    },
+    "repository_pins": {
+      "$ref": "#/definitions/repository_pins"
+    },
+    "replay_scope": {
+      "type": "string",
+      "enum": [
+        "RECONSTRUCT_DECISION_TRACE_AND_STRUCTURAL_VERIFICATION",
+        "RECONSTRUCT_DECISION_TRACE_ONLY"
+      ],
+      "description": "Bounded reconstruction scope. Not network refetch. Not Chronicle mutation. Not Weaver. Not execution."
+    },
+    "comparison_contract": {
+      "$ref": "#/definitions/comparison_contract"
+    },
+    "eligibility_prerequisites": {
+      "$ref": "#/definitions/eligibility_prerequisites"
+    },
+    "authority": {
+      "$ref": "#/definitions/authority"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Frozen limitations of Replay Contract v0."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    }
+  },
+  "definitions": {
+    "verification_result_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caller-supplied persisted Core-02 Verification Result identity. Not truth verification. Not evidence admission.",
+      "required": [
+        "record_id",
+        "locator",
+        "content_address",
+        "content_address_algorithm",
+        "structural_disposition"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^vvr-v0-[0-9a-f]{32}$"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^vector-verification-result-local-v0:vvr-v0-[0-9a-f]{32}$"
+        },
+        "content_address": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_address_algorithm": {
+          "const": "sha256"
+        },
+        "structural_disposition": {
+          "const": "STRUCTURAL_CHECK_PASSED"
+        }
+      }
+    },
+    "repository_pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Reconstruction-context pins actually used by the bounded path. They constrain the contract; they do not prove replay success.",
+      "required": [
+        "ai_lab_commit",
+        "chronicle_commit",
+        "chronicle_signal_locator",
+        "decision_trace_schema_id",
+        "decision_trace_schema_version",
+        "decision_process_schema_id",
+        "decision_process_schema_version",
+        "verification_result_record_schema_id",
+        "verification_result_record_schema_version"
+      ],
+      "properties": {
+        "ai_lab_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "chronicle_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "chronicle_signal_locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_trace_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_trace_schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_process_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_process_schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_result_record_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_result_record_schema_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "comparison_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a future replay would compare. Comparison is not executed by this contract.",
+      "required": [
+        "requirements",
+        "excluded_from_comparison"
+      ],
+      "properties": {
+        "requirements": {
+          "const": [
+            "decision_process_disposition_equality",
+            "decision_trace_semantic_identity_equality",
+            "decision_trace_content_hash_equality",
+            "structural_verification_high_level_result_equality",
+            "structural_verification_subcheck_equality",
+            "authority_nonclaim_invariant_equality",
+            "persisted_verification_result_semantic_identity_equality"
+          ]
+        },
+        "excluded_from_comparison": {
+          "const": [
+            "wall_clock_timestamp",
+            "machine_path",
+            "hostname",
+            "nondeterministic_metadata"
+          ]
+        }
+      }
+    },
+    "eligibility_prerequisites": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit prerequisites that must already be established. Absence cannot yield silent eligibility.",
+      "required": [
+        "human_selected_chronicle_input_reference",
+        "core01_decision_process_result",
+        "valid_decision_trace",
+        "ig05_a_structural_verification_successful",
+        "core02_verification_result_reference",
+        "repository_software_pins_present",
+        "supported_replay_scope",
+        "comparison_contract_present",
+        "authority_flags_safe"
+      ],
+      "properties": {
+        "human_selected_chronicle_input_reference": { "const": true },
+        "core01_decision_process_result": { "const": true },
+        "valid_decision_trace": { "const": true },
+        "ig05_a_structural_verification_successful": { "const": true },
+        "core02_verification_result_reference": { "const": true },
+        "repository_software_pins_present": { "const": true },
+        "supported_replay_scope": { "const": true },
+        "comparison_contract_present": { "const": true },
+        "authority_flags_safe": { "const": true }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Frozen authority invariants. An eligible replay remains unauthorized to execute.",
+      "required": [
+        "replay_execution_authorized",
+        "execution_authorized",
+        "evidence_admitted",
+        "truth_verified",
+        "weaver_invocation_authorized",
+        "stage6_entered",
+        "human_replay_authorization_required"
+      ],
+      "properties": {
+        "replay_execution_authorized": {
+          "const": false,
+          "description": "A Replay Contract cannot authorize replay execution."
+        },
+        "execution_authorized": {
+          "const": false,
+          "description": "A Replay Contract cannot authorize execution."
+        },
+        "evidence_admitted": {
+          "const": false,
+          "description": "A Replay Contract cannot admit evidence."
+        },
+        "truth_verified": {
+          "const": false,
+          "description": "A Replay Contract cannot certify external truth."
+        },
+        "weaver_invocation_authorized": {
+          "const": false,
+          "description": "A Replay Contract cannot authorize Weaver invocation."
+        },
+        "stage6_entered": {
+          "const": false,
+          "description": "A Replay Contract cannot enter Stage 6."
+        },
+        "human_replay_authorization_required": {
+          "const": true,
+          "description": "Human replay authorization remains required even if IG-05-C reports structural eligibility."
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "replay_contract_is_not_replay_execution",
+        "replay_eligibility_is_not_replay_authorization",
+        "replay_authorization_is_not_execution_authorization",
+        "deterministic_reconstruction_is_not_replay",
+        "does_not_admit_evidence",
+        "does_not_verify_truth",
+        "does_not_invoke_weaver",
+        "does_not_enter_stage6",
+        "does_not_refetch_network",
+        "does_not_mutate_chronicle"
+      ],
+      "properties": {
+        "replay_contract_is_not_replay_execution": { "const": true },
+        "replay_eligibility_is_not_replay_authorization": { "const": true },
+        "replay_authorization_is_not_execution_authorization": { "const": true },
+        "deterministic_reconstruction_is_not_replay": { "const": true },
+        "does_not_admit_evidence": { "const": true },
+        "does_not_verify_truth": { "const": true },
+        "does_not_invoke_weaver": { "const": true },
+        "does_not_enter_stage6": { "const": true },
+        "does_not_refetch_network": { "const": true },
+        "does_not_mutate_chronicle": { "const": true }
+      }
+    }
+  }
+}

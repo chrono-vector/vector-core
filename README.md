@@ -1,0 +1,121 @@
+# VECTOR
+
+**Public VECTOR v0 Reference Candidate — Owner-authorized initial publication**
+
+This repository is the sanitized Public VECTOR v0 reference tree authorized for publication on 2026-08-21. It is a public reference architecture. It is **not** operational authorization.
+
+## What this repository is
+
+A compact, sanitized reference for the current VECTOR research architecture:
+
+```text
+External Sources
+→ ERA                         (private preservation; not included)
+→ CAD                         (path-independent satellite copy; included)
+→ Human Promotion Gate
+→ Observation Chronicle       (interface description only; no raw signals)
+→ Decision Process
+→ Decision Trace
+→ Verification / Replay boundaries
+→ Weaver Handoff Control
+→ Weaver Public Ingress       (pointer + result schema; implementation stays on Weaver Forge)
+```
+
+It includes:
+
+- architecture, boundary/nonclaim, and component-map documents
+- public-safe JSON schemas / interface contracts
+- pure validators (stdlib-first; `jsonschema` required only for IG-05-A structural checks)
+- CAD-Vortex path-independent intake plus synthetic tests
+- synthetic fixtures and examples
+- a pointer to already-public Weaver Forge VECTOR Package Ingress v0
+
+## What this repository is not
+
+- **NOT** operational authorization of any kind
+- **NOT** Evidence admission
+- **NOT** replay authorization
+- **NOT** Weaver execution authorization
+- **NOT** Independent Witness PASS
+- **NOT** Stage 6
+- **NOT** a visibility flip of the private engineering repository
+- **NOT** publication of the private CAD satellite repository
+- **NOT** publication of ERA
+- **NOT** inclusion of Chronicle `signals/`
+- **NOT** a redistribution of ERA dumps, real handoff ZIPs, real Ingress results, or Owner authorization artifacts
+
+Real operational artifacts are **intentionally excluded**.
+
+## License
+
+This Public VECTOR v0 repository is licensed under the **Apache License 2.0**. See [`LICENSE`](LICENSE).
+
+The Owner selected Apache-2.0 for this fresh Public VECTOR repository on 2026-08-21. That decision applies to this repository only. It does **not** automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`. See [`LICENSE_DECISION.md`](LICENSE_DECISION.md).
+
+Third-party runtime dependency (not vendored): `jsonschema` (MIT). See [`NOTICE`](NOTICE).
+
+## Required nonclaims
+
+```text
+Observation ≠ Interpretation
+Interpretation ≠ Verification
+Verification ≠ Execution
+Schema-valid ≠ True
+Replayable ≠ Externally True
+REPLAY_ELIGIBLE_BY_CONTRACT ≠ Replay Authorized
+Ingress Ready ≠ Evidence Admitted
+Ingress Ready ≠ Weaver Execution Authorized
+Ingress Ready ≠ Independent Witness PASS
+Ingress Ready ≠ Stage 6
+External review ≠ constitutional authority
+Human/Owner authorization ≠ machine validation
+```
+
+## Start here
+
+| Document | Role |
+| --- | --- |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Current public reference path |
+| [`BOUNDARIES_AND_NONCLAIMS.md`](BOUNDARIES_AND_NONCLAIMS.md) | What this package must not be read as |
+| [`COMPONENT_MAP.md`](COMPONENT_MAP.md) | Component roles |
+| [`LICENSE`](LICENSE) | Apache License 2.0 |
+| [`LICENSE_DECISION.md`](LICENSE_DECISION.md) | Owner Apache-2.0 publication decision record |
+| [`NOTICE`](NOTICE) | Attribution; dependency vs vendored-source distinction |
+| [`PUBLIC_EXPORT_MANIFEST.json`](PUBLIC_EXPORT_MANIFEST.json) | Provenance of every included file |
+| [`docs/CHRONICLE_PUBLIC_INTERFACE.md`](docs/CHRONICLE_PUBLIC_INTERFACE.md) | Chronicle interface without `signals/` |
+| [`docs/ERA_PRIVATE_PRESERVATION.md`](docs/ERA_PRIVATE_PRESERVATION.md) | ERA remains private |
+| [`integrations/weaver/README.md`](integrations/weaver/README.md) | Public Weaver Ingress boundary (do not duplicate the Weaver repo) |
+
+## How to run local checks
+
+Python 3.10+. From this directory:
+
+```text
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Expected: JSON parse of included schemas, synthetic Decision Trace construction, CAD synthetic intake tests, and import checks. These tests do **not** run real replay, real Ingress, or real Witness execution.
+
+CAD satellite tests live under `cad/tests/` and use only the in-tree synthetic fixture `cad-vortex-v1-canonical-fixture`.
+
+## Weaver Ingress (already public; not duplicated here)
+
+Clone and run the public Weaver Forge surface separately:
+
+- Public repository: `chrono-vector/weaver-forge`
+- Path: `external_verifications/vector-handoff/`
+- Public default: synthetic unittest; real ZIP path remains optional and Owner-local
+
+This repository copies only the Ingress **result schema** and a boundary note. It does not copy Weaver community receipts, Grok Build verification packages, or operational ZIPs. Copying that schema does **not** relicense `weaver-forge`.
+
+## Chronicle and ERA
+
+- **Chronicle:** public observation repository exists separately. This repository does **not** republish `signals/` or third-party social-media bodies. See [`docs/CHRONICLE_PUBLIC_INTERFACE.md`](docs/CHRONICLE_PUBLIC_INTERFACE.md).
+- **ERA:** private-by-default preservation archive. Raw dumps are **not** included. See [`docs/ERA_PRIVATE_PRESERVATION.md`](docs/ERA_PRIVATE_PRESERVATION.md).
+
+## Provenance
+
+Every included file is listed in `PUBLIC_EXPORT_MANIFEST.json` with source repository **logical name**, source relative path, source commit SHA, rights classification, transformation class, and SHA-256 of the published bytes.
+
+Local absolute Owner paths are not recorded in that manifest.

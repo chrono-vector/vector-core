@@ -1,0 +1,755 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/decision_trace_v0.schema.json",
+  "title": "VECTOR Decision Trace machine schema v0",
+  "description": "Research / experimental JSON Schema (draft-07) for LOCAL / STATIC / STRUCTURAL validation of a Plane 4-adjacent Decision Trace artifact. Schema identity: vector-decision-trace-schema-v0 / schema_version 0. This schema does NOT establish external truth, provenance authenticity, ERA verification, criterion legitimacy, replay equivalence, L0b proof, human approval, execution permission, or bridge admission. Successful validation proves only structural conformance to vector-decision-trace-schema-v0. Artifact posture is non-executory and BRIDGE_INADMISSIBLE. reference.provenance_status is semantically distinct from assurance.verification_status; a provenance_status value such as verified is only a recorded field value and does not prove that the provenance claim is true. Do not reuse dt-schema-design.v0 as executable schema identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_class",
+    "plane_adjacency",
+    "schema_id",
+    "schema_version",
+    "bridge_posture",
+    "artifact_non_claims",
+    "identity",
+    "subject",
+    "authority_references",
+    "input_boundary",
+    "evidence",
+    "criteria",
+    "process",
+    "assurance",
+    "human_review",
+    "action_posture"
+  ],
+  "properties": {
+    "artifact_class": {
+      "const": "DecisionTrace",
+      "description": "Artifact class. Recording identity only; does not grant Plane 3 or Plane 5."
+    },
+    "plane_adjacency": {
+      "const": "plane_4_adjacent_decision_process_record",
+      "description": "Plane 4-adjacent decision-process record. Not Plane 2 observation authority, not Plane 3 interpretation authority, not Plane 5 execution authority."
+    },
+    "schema_id": {
+      "const": "vector-decision-trace-schema-v0",
+      "description": "Executable schema identity. Not the documentation-design label dt-schema-design.v0."
+    },
+    "schema_version": {
+      "const": 0,
+      "description": "Artifact schema_version for vector-decision-trace-schema-v0. Integer 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "bridge_posture": {
+      "const": "BRIDGE_INADMISSIBLE",
+      "description": "Non-executory posture only. Presence of this constant does not activate, evaluate, or create a bridge and does not make the artifact bridge-admissible. Other values are not authorized in v0."
+    },
+    "artifact_non_claims": {
+      "$ref": "#/definitions/artifact_non_claims"
+    },
+    "identity": {
+      "$ref": "#/definitions/identity"
+    },
+    "subject": {
+      "$ref": "#/definitions/subject"
+    },
+    "authority_references": {
+      "type": "array",
+      "description": "Required array of identifiable Authority references. May be empty if governed criteria carry inline authority_reference. v0 does not require ID-join consistency.",
+      "items": {
+        "$ref": "#/definitions/authority_reference"
+      }
+    },
+    "input_boundary": {
+      "$ref": "#/definitions/input_boundary"
+    },
+    "evidence": {
+      "$ref": "#/definitions/evidence"
+    },
+    "criteria": {
+      "$ref": "#/definitions/criteria"
+    },
+    "process": {
+      "$ref": "#/definitions/process"
+    },
+    "assurance": {
+      "$ref": "#/definitions/assurance"
+    },
+    "human_review": {
+      "$ref": "#/definitions/human_review"
+    },
+    "action_posture": {
+      "$ref": "#/definitions/action_posture"
+    },
+    "replay": {
+      "$ref": "#/definitions/replay"
+    },
+    "integrity": {
+      "$ref": "#/definitions/integrity"
+    }
+  },
+  "if": {
+    "type": "object",
+    "required": ["identity"],
+    "properties": {
+      "identity": {
+        "type": "object",
+        "required": ["decision_engine"]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "assurance": {
+        "type": "object",
+        "required": ["model_confidence"]
+      }
+    }
+  },
+  "definitions": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Machine-checkable semantic equivalents of the accepted design non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "records_process_not_external_truth",
+        "referenced_material_may_be_claimed",
+        "model_confidence_is_not_evidence_authority",
+        "interpretation_is_not_verification",
+        "verification_is_not_execution",
+        "human_review_does_not_authorize_execution",
+        "action_posture_does_not_authorize_execution",
+        "not_an_execution_trigger",
+        "bridge_inadmissible_unless_separately_admitted"
+      ],
+      "properties": {
+        "records_process_not_external_truth": { "const": true },
+        "referenced_material_may_be_claimed": { "const": true },
+        "model_confidence_is_not_evidence_authority": { "const": true },
+        "interpretation_is_not_verification": { "const": true },
+        "verification_is_not_execution": { "const": true },
+        "human_review_does_not_authorize_execution": { "const": true },
+        "action_posture_does_not_authorize_execution": { "const": true },
+        "not_an_execution_trigger": { "const": true },
+        "bridge_inadmissible_unless_separately_admitted": { "const": true }
+      }
+    },
+    "identifiable_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Storage/transport-neutral identifiable reference. At least one of locator or content_address is required (anyOf: both may be present). A free-form model assertion is not an identifiable_reference. content_address identifies presented/pinned bytes only and does not prove external truth. provenance_status is a recorded field value only; schema validation does not prove that a verified claim is true, and does not mean ERA match, Chronicle validity, or world-truth. provenance_status is semantically distinct from assurance.verification_status. Do not treat filesystem, URL, Git, CAD, or Chronicle locators as canonical.",
+      "required": [
+        "reference_id",
+        "reference_class",
+        "provenance_status"
+      ],
+      "properties": {
+        "reference_id": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Identity of this reference entry inside the trace. Format otherwise open."
+        },
+        "reference_class": {
+          "type": "string",
+          "enum": [
+            "Observation",
+            "Evidence",
+            "Interpretation",
+            "PriorContext",
+            "RuleCriterion",
+            "Authority",
+            "Contradiction",
+            "Refusal"
+          ]
+        },
+        "locator": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Open locator string. Format is not a canonical path grammar."
+        },
+        "content_address": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Identity of presented/pinned bytes only. Not external truth."
+        },
+        "content_address_algorithm": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Required if content_address is present. Open string; not a frozen SHA-256 const."
+        },
+        "provenance_status": {
+          "type": "string",
+          "enum": ["claimed", "verified", "not_checked"],
+          "description": "Recorded provenance claim only. verified means a separately authorized verifier was recorded as having checked it; this schema cannot prove that check occurred. Distinct from assurance.verification_status."
+        },
+        "temporal_basis": {
+          "$ref": "#/definitions/non_empty_string"
+        },
+        "notes": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Non-authoritative annotation. Not a substitute for locator or content_address."
+        }
+      },
+      "anyOf": [
+        { "required": ["locator"] },
+        { "required": ["content_address"] }
+      ],
+      "if": {
+        "required": ["content_address"]
+      },
+      "then": {
+        "required": ["content_address_algorithm"]
+      }
+    },
+    "authority_reference": {
+      "allOf": [
+        { "$ref": "#/definitions/identifiable_reference" },
+        {
+          "type": "object",
+          "properties": {
+            "reference_class": { "const": "Authority" }
+          }
+        }
+      ]
+    },
+    "evidence_or_observation_reference": {
+      "allOf": [
+        { "$ref": "#/definitions/identifiable_reference" },
+        {
+          "type": "object",
+          "description": "Evidence.used/rejected items must be Evidence or Observation references. Interpretation is not evidence-of-fact. CAD admissibility / BRIDGE_INADMISSIBLE posture labels are not evidence.",
+          "properties": {
+            "reference_class": {
+              "enum": ["Evidence", "Observation"]
+            }
+          }
+        }
+      ]
+    },
+    "observation_reference": {
+      "allOf": [
+        { "$ref": "#/definitions/identifiable_reference" },
+        {
+          "type": "object",
+          "properties": {
+            "reference_class": { "const": "Observation" }
+          }
+        }
+      ]
+    },
+    "interpretation_reference": {
+      "allOf": [
+        { "$ref": "#/definitions/identifiable_reference" },
+        {
+          "type": "object",
+          "properties": {
+            "reference_class": { "const": "Interpretation" }
+          }
+        }
+      ]
+    },
+    "prior_context_reference": {
+      "allOf": [
+        { "$ref": "#/definitions/identifiable_reference" },
+        {
+          "type": "object",
+          "properties": {
+            "reference_class": { "const": "PriorContext" }
+          }
+        }
+      ]
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Producer identity is provenance, not authority. Open strings. No vendor enum. A named producer does not become a verifier or executor.",
+      "required": ["producer_id", "producer_type"],
+      "properties": {
+        "producer_id": { "$ref": "#/definitions/non_empty_string" },
+        "producer_type": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Open string. Not a vendor enum. Do not privilege any named provider."
+        },
+        "producer_version": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "decision_engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional engine identity. Provenance, not authority. No vendor enum. If present, assurance.model_confidence is required.",
+      "required": ["decision_engine_id"],
+      "properties": {
+        "decision_engine_id": { "$ref": "#/definitions/non_empty_string" },
+        "decision_engine_version": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "temporal_basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recorded_at"],
+      "properties": {
+        "recorded_at": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Format open; POLICY REQUIRED. Not a live clock contract."
+        },
+        "as_of": { "$ref": "#/definitions/non_empty_string" },
+        "pin_or_freeze_reference": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision_trace_id", "producer", "temporal_basis"],
+      "properties": {
+        "decision_trace_id": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Format open; not issued by this schema increment."
+        },
+        "producer": { "$ref": "#/definitions/producer" },
+        "decision_engine": { "$ref": "#/definitions/decision_engine" },
+        "temporal_basis": { "$ref": "#/definitions/temporal_basis" }
+      }
+    },
+    "declared_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "$ref": "#/definitions/non_empty_string" },
+        "exclusions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        },
+        "temporal_basis": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "comparison_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Typed comparison rule bound to existing authority. No parameters and no scoring/weight system in v0.",
+      "required": ["rule_id", "rule_version", "authority_reference"],
+      "properties": {
+        "rule_id": { "$ref": "#/definitions/non_empty_string" },
+        "rule_version": { "$ref": "#/definitions/non_empty_string" },
+        "authority_reference": { "$ref": "#/definitions/authority_reference" }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_subject",
+        "decision_question",
+        "declared_scope",
+        "evaluation_scope"
+      ],
+      "properties": {
+        "decision_subject": { "$ref": "#/definitions/non_empty_string" },
+        "decision_question": { "$ref": "#/definitions/non_empty_string" },
+        "declared_scope": { "$ref": "#/definitions/declared_scope" },
+        "evaluation_scope": { "$ref": "#/definitions/non_empty_string" },
+        "comparison_rules": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/comparison_rule" }
+        }
+      }
+    },
+    "refusal_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Refused-input record. refusal_id, refusal_reason, and affected_the_process are required. At least one of refusal_reference or inspectable_fragment is required unconditionally, including when affected_the_process is false (anyOf: both may be present). Do not require storage of full rejected/raw payloads. inspectable_fragment is a fragment. Refusal is not Gate BLOCK and not an execution action.",
+      "required": [
+        "refusal_id",
+        "refusal_reason",
+        "affected_the_process"
+      ],
+      "properties": {
+        "refusal_id": { "$ref": "#/definitions/non_empty_string" },
+        "refusal_reason": { "$ref": "#/definitions/non_empty_string" },
+        "refusal_reference": { "$ref": "#/definitions/identifiable_reference" },
+        "inspectable_fragment": { "$ref": "#/definitions/non_empty_string" },
+        "intended_class": { "$ref": "#/definitions/non_empty_string" },
+        "affected_the_process": { "type": "boolean" },
+        "temporal_basis": { "$ref": "#/definitions/non_empty_string" }
+      },
+      "anyOf": [
+        { "required": ["refusal_reference"] },
+        { "required": ["inspectable_fragment"] }
+      ]
+    },
+    "input_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["admitted_inputs", "refused_inputs"],
+      "properties": {
+        "admitted_inputs": {
+          "type": "array",
+          "description": "Binding identities for admitted inputs. May be empty. Interpretation may appear here as a typed input class only.",
+          "items": { "$ref": "#/definitions/identifiable_reference" }
+        },
+        "refused_inputs": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/refusal_record" }
+        },
+        "observation_references": {
+          "type": "array",
+          "description": "Optional Observation references. Research locators only; live Chronicle citation is not authorized.",
+          "items": { "$ref": "#/definitions/observation_reference" }
+        },
+        "interpretation_references": {
+          "type": "array",
+          "description": "Optional Interpretation references. Interpretation is a typed input class only; it is not verification and not governed criterion authority.",
+          "items": { "$ref": "#/definitions/interpretation_reference" }
+        },
+        "prior_context_references": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/prior_context_reference" }
+        }
+      }
+    },
+    "rejected_evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "reference_class",
+        "provenance_status",
+        "rejection_reason"
+      ],
+      "properties": {
+        "reference_id": { "$ref": "#/definitions/non_empty_string" },
+        "reference_class": {
+          "type": "string",
+          "enum": ["Evidence", "Observation"]
+        },
+        "locator": { "$ref": "#/definitions/non_empty_string" },
+        "content_address": { "$ref": "#/definitions/non_empty_string" },
+        "content_address_algorithm": { "$ref": "#/definitions/non_empty_string" },
+        "provenance_status": {
+          "type": "string",
+          "enum": ["claimed", "verified", "not_checked"]
+        },
+        "temporal_basis": { "$ref": "#/definitions/non_empty_string" },
+        "notes": { "$ref": "#/definitions/non_empty_string" },
+        "rejection_reason": { "$ref": "#/definitions/non_empty_string" }
+      },
+      "anyOf": [
+        { "required": ["locator"] },
+        { "required": ["content_address"] }
+      ],
+      "if": {
+        "required": ["content_address"]
+      },
+      "then": {
+        "required": ["content_address_algorithm"]
+      }
+    },
+    "missing_evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "contradiction_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contradiction_id", "references"],
+      "properties": {
+        "contradiction_id": { "$ref": "#/definitions/non_empty_string" },
+        "references": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/definitions/identifiable_reference" }
+        },
+        "statement": { "$ref": "#/definitions/non_empty_string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Structured evidence disposition. used items are identifiable Evidence or Observation references, not free-form model assertions, not Interpretation-as-fact, and not CAD/bridge posture labels.",
+      "required": [
+        "used",
+        "rejected",
+        "missing",
+        "contradictions",
+        "corroboration_status"
+      ],
+      "properties": {
+        "used": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence_or_observation_reference" }
+        },
+        "rejected": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/rejected_evidence_item" }
+        },
+        "missing": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/missing_evidence_item" }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/contradiction_item" }
+        },
+        "corroboration_status": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Open status label, not a numeric weight or score."
+        }
+      }
+    },
+    "applied_criterion_governed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Governed applied criterion. Presence and shape of authority_reference are checked; legitimacy, force, and correct application are not proved. weight is not authorized.",
+      "required": [
+        "criterion_id",
+        "criterion_version",
+        "authority_reference",
+        "rule_result",
+        "admissibility_status"
+      ],
+      "properties": {
+        "criterion_id": { "$ref": "#/definitions/non_empty_string" },
+        "criterion_version": { "$ref": "#/definitions/non_empty_string" },
+        "authority_reference": { "$ref": "#/definitions/authority_reference" },
+        "rule_source": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Optional operational-text/source location. Does not replace authority_reference. Omit if identical to the authority citation."
+        },
+        "rule_result": { "$ref": "#/definitions/non_empty_string" },
+        "admissibility_status": { "const": "governed" }
+      }
+    },
+    "applied_criterion_unlabeled": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicitly non-authoritative applied-criterion attempt. authority_reference must be absent so this shape cannot masquerade as a governed criterion.",
+      "required": [
+        "criterion_id",
+        "rule_result",
+        "admissibility_status"
+      ],
+      "properties": {
+        "criterion_id": { "$ref": "#/definitions/non_empty_string" },
+        "criterion_version": { "$ref": "#/definitions/non_empty_string" },
+        "rule_source": { "$ref": "#/definitions/non_empty_string" },
+        "rule_result": { "$ref": "#/definitions/non_empty_string" },
+        "admissibility_status": { "const": "unlabeled_non_authoritative_attempt" }
+      }
+    },
+    "applied_criterion": {
+      "oneOf": [
+        { "$ref": "#/definitions/applied_criterion_governed" },
+        { "$ref": "#/definitions/applied_criterion_unlabeled" }
+      ]
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_process_version",
+        "rule_set_version",
+        "applied_criteria"
+      ],
+      "properties": {
+        "decision_process_version": { "$ref": "#/definitions/non_empty_string" },
+        "rule_set_version": { "$ref": "#/definitions/non_empty_string" },
+        "applied_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/applied_criterion" }
+        },
+        "rule_results": {
+          "type": "array",
+          "description": "Optional list of declared rule-outcome strings. Not a VECTOR-wide formula and not Gate/Weaver mapping.",
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        }
+      }
+    },
+    "intermediate_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Externally inspectable process event. Optional note is external annotation only. Hidden chain-of-thought / private_reasoning / hidden_rationale / internal_monologue are not permitted fields. JSON Schema does not by itself prove step_index uniqueness or array-order matching; those are document-level semantic checks.",
+      "required": ["step_index", "step_type", "disposition"],
+      "properties": {
+        "step_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "step_type": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Open string, not an enum."
+        },
+        "rule_or_criterion_reference": { "$ref": "#/definitions/identifiable_reference" },
+        "input_or_evidence_references": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/identifiable_reference" }
+        },
+        "disposition": { "$ref": "#/definitions/non_empty_string" },
+        "uncertainty_reference": { "$ref": "#/definitions/non_empty_string" },
+        "contradiction_reference": { "$ref": "#/definitions/non_empty_string" },
+        "note": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Externally stated annotation only. Not hidden reasoning."
+        }
+      }
+    },
+    "decision_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL, OPEN, NON-CANONICAL. value is a non-empty open string, not an enum. Architecture example tokens such as SUPPORTED, SUPPORTED_WITH_LIMITATIONS, INSUFFICIENT_EVIDENCE, CONTRADICTED, INCONCLUSIVE, HUMAN_REVIEW_REQUIRED, and REFUSED are examples only and must not appear as JSON Schema enum values. Does not replace process.final_disposition. Does not map onto Gate, Weaver, or Observer Decision Matrix vocabularies.",
+      "required": ["value", "enumeration_status"],
+      "properties": {
+        "value": { "$ref": "#/definitions/non_empty_string" },
+        "enumeration_status": { "const": "NON_CANONICAL_OPEN" }
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumptions",
+        "uncertainties",
+        "intermediate_dispositions",
+        "unresolved_questions",
+        "final_disposition"
+      ],
+      "properties": {
+        "assumptions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        },
+        "intermediate_dispositions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/intermediate_disposition" }
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        },
+        "final_disposition": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Required process conclusion. Not aliased as final_decision. Not replaced by decision_state."
+        },
+        "decision_state": { "$ref": "#/definitions/decision_state" }
+      }
+    },
+    "model_confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional model self-report. Required if identity.decision_engine is present. reported_numeric, if present, is not a VECTOR-wide score and cannot upgrade evidence_assurance or verification_status.",
+      "required": ["representation"],
+      "properties": {
+        "representation": { "const": "model_self_report" },
+        "reported_label": { "$ref": "#/definitions/non_empty_string" },
+        "reported_numeric": { "type": "number" }
+      }
+    },
+    "evidence_assurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Evidence-side assurance object. Numbers are not permitted. Distinct from model_confidence and verification_status. provenance_status here is an evidence-assurance label, not proof of authenticity.",
+      "required": [
+        "provenance_status",
+        "corroboration_status",
+        "missing_evidence_recorded"
+      ],
+      "properties": {
+        "provenance_status": {
+          "type": "string",
+          "enum": ["claimed", "verified", "not_checked"]
+        },
+        "corroboration_status": { "$ref": "#/definitions/non_empty_string" },
+        "missing_evidence_recorded": { "type": "boolean" },
+        "contradiction_recorded": { "type": "boolean" }
+      }
+    },
+    "verification_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Trace-artifact verification recording. Distinct from reference.provenance_status and from model_confidence. trace_verified true records that a separately authorized verifier checked this trace artifact; it does not mean ERA, Chronicle, Weaver, or L0b proof. Interpretation must not occupy this object.",
+      "required": ["trace_verified"],
+      "properties": {
+        "trace_verified": { "type": "boolean" },
+        "verification_references": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/identifiable_reference" }
+        }
+      }
+    },
+    "assurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Required three-way split. No scalar confidence_or_assurance_status. No VECTOR-wide numeric confidence formula. A number or string in place of this object is invalid.",
+      "required": ["evidence_assurance", "verification_status"],
+      "properties": {
+        "model_confidence": { "$ref": "#/definitions/model_confidence" },
+        "evidence_assurance": { "$ref": "#/definitions/evidence_assurance" },
+        "verification_status": { "$ref": "#/definitions/verification_status" }
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "review_required is the only mandatory field. review required != review completed != human approved != action authorized != execution authorized. review_required false means only that no review trigger was recorded; it does not mean approved. No canonical review-status vocabulary. Forbidden extra keys include review_completed, human_approved, approved, action_authorized, and execution_authorized.",
+      "required": ["review_required"],
+      "properties": {
+        "review_required": { "type": "boolean" },
+        "review_status": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Optional open string. Vocabulary remains POLICY REQUIRED / not enum-frozen."
+        },
+        "review_reference": { "$ref": "#/definitions/identifiable_reference" }
+      }
+    },
+    "action_posture": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Non-executory posture only. No positive permission list. prohibited_actions is not runtime enforcement and not a Gate. Unauthorized keys such as permitted_actions, permitted_if_separately_authorized, authorized_actions, execute, and execution_authorized are invalid.",
+      "required": ["non_executory", "prohibited_actions"],
+      "properties": {
+        "non_executory": { "const": true },
+        "prohibited_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/non_empty_string" }
+        }
+      }
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL. Pointers only. A replay object is not verification proof, not L0b replay proof, and not Weaver mapping.",
+      "properties": {
+        "replay_reference": { "$ref": "#/definitions/identifiable_reference" },
+        "verification_references": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/identifiable_reference" }
+        },
+        "explanation_artifact_ref": { "$ref": "#/definitions/identifiable_reference" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL shape-only integrity object. Validates algorithm + value + canonicalization_status shape. Does not calculate a runtime trace hash. Does not freeze a canonical serialization algorithm. Does not prove truth, provenance authenticity, ERA verification, or L0b replay. If present, canonicalization_status must be NOT_CANONICALIZED.",
+      "required": ["algorithm", "value", "canonicalization_status"],
+      "properties": {
+        "algorithm": {
+          "$ref": "#/definitions/non_empty_string",
+          "description": "Open string. Not a SHA-256 const."
+        },
+        "value": { "$ref": "#/definitions/non_empty_string" },
+        "canonicalization_status": { "const": "NOT_CANONICALIZED" }
+      }
+    }
+  }
+}

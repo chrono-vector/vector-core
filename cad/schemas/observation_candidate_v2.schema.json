@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cad-vortex.local/schemas/observation_candidate_v2.schema.json",
+  "title": "CAD-Vortex Observation Candidate v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observation_candidate_id",
+    "raw_sha256",
+    "source_type",
+    "source_reference",
+    "observed_at",
+    "ingested_at",
+    "content_type",
+    "normalization_version",
+    "provenance",
+    "lineage",
+    "classification",
+    "admissibility_label",
+    "admissibility_posture",
+    "observation_posture",
+    "raw_reference",
+    "normalized_payload_reference"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "cad-vortex-observation-candidate-v2"
+    },
+    "observation_candidate_id": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^cv-oc-v1-[0-9a-f]{32}$" }
+      ]
+    },
+    "raw_sha256": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      ]
+    },
+    "source_type": {
+      "type": ["string", "null"],
+      "enum": ["local_file", null]
+    },
+    "source_reference": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "ingested_at": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "content_type": {
+      "type": ["string", "null"],
+      "enum": ["text/plain; charset=utf-8", null]
+    },
+    "normalization_version": {
+      "const": "cad-vortex-normalize-v1"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["original_filename", "byte_length"],
+      "properties": {
+        "original_filename": {
+          "type": ["string", "null"]
+        },
+        "byte_length": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "era_inventory_ref",
+        "era_source_dump_id",
+        "era_relative_path",
+        "era_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "era_claimed"
+        },
+        "era_inventory_ref": {
+          "type": "string",
+          "pattern": "^inv-[0-9]{5}$"
+        },
+        "era_source_dump_id": {
+          "type": "string",
+          "pattern": "^raw_[a-z0-9_]+_dump$"
+        },
+        "era_relative_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "era_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "classification": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "admissibility_label": {
+      "type": "string",
+      "enum": [
+        "accepted-for-structured-observation",
+        "quarantined",
+        "refused",
+        "unsupported"
+      ]
+    },
+    "admissibility_posture": {
+      "const": "BRIDGE_INADMISSIBLE"
+    },
+    "observation_posture": {
+      "const": "descriptive_only"
+    },
+    "raw_reference": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["kind", "source_reference", "byte_length"],
+      "properties": {
+        "kind": {
+          "const": "local_file"
+        },
+        "source_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "normalized_payload_reference": {
+      "type": "null"
+    }
+  }
+}

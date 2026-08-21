@@ -1,0 +1,231 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_verification_result_record_v0.schema.json",
+  "title": "VECTOR Verification Result Record v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one persisted VECTOR Verification Result Record v0. Schema identity: vector-verification-result-record-v0 / schema_version 0. Persisting a verification result makes it referable; it does not make the verified subject true. Schema-valid does NOT mean true, verified, admitted, replay-authorized, Weaver-authorized, or executable. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "record_id",
+    "decision_trace_id",
+    "decision_trace_content_sha256",
+    "verification_kind",
+    "verifier_identity",
+    "verification_result",
+    "verification_result_content_sha256",
+    "locator",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authorized",
+    "replay_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-verification-result-record-v0",
+      "description": "Executable schema identity for this Verification Result Record v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_verification_result_record",
+      "description": "Structural class of one persisted structural verification-result record. Not verified truth. Not evidence admission. Not execution permission."
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^vvr-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "decision_trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recorded Decision Trace identity. Not sufficient by itself to bind exact trace content."
+    },
+    "decision_trace_content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonical JSON representation of the Decision Trace. Binds the record to exact trace content."
+    },
+    "verification_kind": {
+      "const": "STRUCTURAL_DECISION_TRACE_VERIFICATION",
+      "description": "Bounded v0 verification kind. Not general-purpose truth verification. Not cryptographic witness verification."
+    },
+    "verifier_identity": {
+      "$ref": "#/definitions/verifier_identity"
+    },
+    "verification_result": {
+      "$ref": "#/definitions/verification_result"
+    },
+    "verification_result_content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonical JSON representation of the exact IG-05-A result. Not authenticity and not truth."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-verification-result-local-v0:vvr-v0-[0-9a-f]{32}$",
+      "description": "Stable local registry locator. Identifies one immutable record. Does not encode a machine-specific absolute path. Resolution requires an explicit registry_root."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Frozen limitations of Verification Result Registry v0."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    },
+    "truth_verified": {
+      "const": false,
+      "description": "A persisted structural verification result cannot certify external truth."
+    },
+    "evidence_admitted": {
+      "const": false,
+      "description": "A persisted structural verification result cannot admit evidence."
+    },
+    "execution_authorized": {
+      "const": false,
+      "description": "A persisted structural verification result cannot authorize execution."
+    },
+    "replay_authorized": {
+      "const": false,
+      "description": "A persisted structural verification result cannot authorize replay."
+    },
+    "weaver_invocation_authorized": {
+      "const": false,
+      "description": "A persisted structural verification result cannot authorize Weaver invocation."
+    },
+    "stage6_entered": {
+      "const": false,
+      "description": "A persisted structural verification result cannot enter Stage 6."
+    }
+  },
+  "definitions": {
+    "verifier_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Bounded identity of the accepted IG-05-A structural verifier/boundary. Not a truth-verifier identity.",
+      "required": [
+        "boundary_id",
+        "record_class",
+        "verification_scope"
+      ],
+      "properties": {
+        "boundary_id": {
+          "const": "ig05-a-decision-trace-structural-verification-v0"
+        },
+        "record_class": {
+          "const": "DecisionTraceStructuralVerificationResult"
+        },
+        "verification_scope": {
+          "const": "pure_in_memory_decision_trace_structural_check_v0"
+        }
+      }
+    },
+    "verification_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Exact IG-05-A structural verification-result payload. High-level result and subchecks are preserved. Not truth verification.",
+      "required": [
+        "record_class",
+        "verification_scope",
+        "structural_disposition",
+        "checks",
+        "unchecked",
+        "non_claims"
+      ],
+      "properties": {
+        "record_class": {
+          "const": "DecisionTraceStructuralVerificationResult"
+        },
+        "verification_scope": {
+          "const": "pure_in_memory_decision_trace_structural_check_v0"
+        },
+        "structural_disposition": {
+          "type": "string",
+          "enum": [
+            "STRUCTURAL_CHECK_PASSED",
+            "STRUCTURAL_CHECK_FAILED"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_structure",
+            "nonclaim_invariants",
+            "verification_self_claim_protection",
+            "pinned_bytes"
+          ],
+          "properties": {
+            "schema_structure": { "$ref": "#/definitions/check_object" },
+            "nonclaim_invariants": { "$ref": "#/definitions/check_object" },
+            "verification_self_claim_protection": { "$ref": "#/definitions/check_object" },
+            "pinned_bytes": { "$ref": "#/definitions/check_object" }
+          }
+        },
+        "unchecked": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "non_claims": {
+          "type": "object"
+        }
+      }
+    },
+    "check_object": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "failed", "not_checked"]
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "persisted_result_is_not_verified_truth",
+        "does_not_claim_external_world_truth",
+        "does_not_claim_evidence_admission",
+        "does_not_claim_execution_permission",
+        "does_not_claim_replay_authorization",
+        "does_not_claim_weaver_authorization",
+        "does_not_claim_stage6_authority",
+        "structural_check_passed_is_not_truth_verified",
+        "locator_is_not_archive_authenticity",
+        "content_address_is_not_truth"
+      ],
+      "properties": {
+        "persisted_result_is_not_verified_truth": { "const": true },
+        "does_not_claim_external_world_truth": { "const": true },
+        "does_not_claim_evidence_admission": { "const": true },
+        "does_not_claim_execution_permission": { "const": true },
+        "does_not_claim_replay_authorization": { "const": true },
+        "does_not_claim_weaver_authorization": { "const": true },
+        "does_not_claim_stage6_authority": { "const": true },
+        "structural_check_passed_is_not_truth_verified": { "const": true },
+        "locator_is_not_archive_authenticity": { "const": true },
+        "content_address_is_not_truth": { "const": true }
+      }
+    }
+  }
+}

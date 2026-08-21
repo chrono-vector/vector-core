@@ -1,0 +1,366 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_portability_manifest_v0.schema.json",
+  "title": "VECTOR Portability Manifest v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one VECTOR Portability Manifest v0. Schema identity: vector-portability-manifest-v0 / schema_version 0. A portability manifest describes the exact repositories, commits, artifact IDs, SHA-256 values, schemas, and logical registry classes required to reproduce or verify bounded VECTOR state. Semantic identity is not a machine path. Schema-valid does NOT mean restored, admitted, true, replay-authorized, Weaver-authorized, executable, or Stage 6. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "manifest_id",
+    "locator",
+    "repositories",
+    "local_artifacts",
+    "canonical_records",
+    "path_mappings",
+    "machine_specific_configuration",
+    "exclusions",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authorized",
+    "restore_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered",
+    "network_used",
+    "source_mutated",
+    "git_mutated",
+    "copied",
+    "restored"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-portability-manifest-v0",
+      "description": "Executable schema identity for this Portability Manifest v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_portability_manifest",
+      "description": "Structural class of one portability manifest. Not restore permission. Not execution permission."
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^vpm-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from path-independent semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-portability-manifest-local-v0:vpm-v0-[0-9a-f]{32}$",
+      "description": "Stable local manifest locator. Does not encode a machine-specific absolute path."
+    },
+    "repositories": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/repository" },
+      "description": "Deterministically ordered repository pins. Commit identity is semantic. Absolute clone path is not."
+    },
+    "local_artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/local_artifact" },
+      "description": "Deterministically ordered local content-addressed artifacts. Relative registry paths only."
+    },
+    "canonical_records": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/canonical_record" },
+      "description": "Git-tracked canonical records required to interpret or validate portable state."
+    },
+    "path_mappings": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/path_mapping" },
+      "description": "Operational source-path metadata only. Excluded from semantic identity. Destination targets are supplied at preflight time."
+    },
+    "machine_specific_configuration": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/machine_config" },
+      "description": "P5 machine-specific configuration classes that must be remapped rather than treated as identity."
+    },
+    "exclusions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/exclusion" },
+      "description": "Explicit P6 out-of-scope items such as secrets and Stage 6 material."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Frozen limitations of Portability Manifest v0."
+    },
+    "non_claims": { "$ref": "#/definitions/non_claims" },
+    "truth_verified": {
+      "const": false,
+      "description": "A portability manifest cannot certify external truth."
+    },
+    "evidence_admitted": {
+      "const": false,
+      "description": "A portability manifest cannot admit evidence."
+    },
+    "execution_authorized": {
+      "const": false,
+      "description": "A portability manifest cannot authorize execution."
+    },
+    "restore_authorized": {
+      "const": false,
+      "description": "A portability manifest cannot authorize restore."
+    },
+    "weaver_invocation_authorized": {
+      "const": false,
+      "description": "A portability manifest cannot authorize Weaver invocation."
+    },
+    "stage6_entered": {
+      "const": false,
+      "description": "A portability manifest cannot enter Stage 6."
+    },
+    "network_used": {
+      "const": false,
+      "description": "Portability Manifest v0 cannot use the network."
+    },
+    "source_mutated": {
+      "const": false,
+      "description": "Portability Manifest v0 cannot mutate source artifacts."
+    },
+    "git_mutated": {
+      "const": false,
+      "description": "Portability Manifest v0 cannot mutate Git."
+    },
+    "copied": {
+      "const": false,
+      "description": "Building or validating a manifest does not copy files."
+    },
+    "restored": {
+      "const": false,
+      "description": "Building or validating a manifest does not restore files."
+    }
+  },
+  "definitions": {
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_id",
+        "repository_identity",
+        "commit",
+        "branch",
+        "portability_class",
+        "required",
+        "availability_status"
+      ],
+      "properties": {
+        "logical_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "description": "Logical repository identity. Not an absolute path."
+        },
+        "repository_identity": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable repository identity such as owner/name. Not a local drive path."
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "branch": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Operational branch metadata. Excluded from semantic identity."
+        },
+        "portability_class": {
+          "type": "string",
+          "enum": ["P1", "P2", "P3", "P4", "P5", "P6"]
+        },
+        "required": { "type": "boolean" },
+        "availability_status": {
+          "type": "string",
+          "enum": ["declared", "present", "missing", "not_inspected"],
+          "description": "Operational availability. Excluded from semantic identity."
+        }
+      }
+    },
+    "local_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_registry_class",
+        "relative_path",
+        "artifact_id",
+        "sha256",
+        "schema_id",
+        "schema_version",
+        "portability_class",
+        "required",
+        "availability_status"
+      ],
+      "properties": {
+        "logical_registry_class": {
+          "type": "string",
+          "enum": [
+            "era_provenance",
+            "verification_results",
+            "replay_contracts",
+            "weaver_handoff_requests",
+            "weaver_handoff_packages",
+            "replay_results",
+            "ig02",
+            "human_promotion_review"
+          ]
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\\\]+$",
+          "description": "POSIX relative path inside the named logical registry. Not an absolute machine path."
+        },
+        "artifact_id": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schema_id": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "portability_class": {
+          "type": "string",
+          "enum": ["P1", "P2", "P3", "P4", "P5", "P6"]
+        },
+        "required": { "type": "boolean" },
+        "availability_status": {
+          "type": "string",
+          "enum": ["declared", "present", "missing", "not_inspected"]
+        }
+      }
+    },
+    "canonical_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_id",
+        "repository_logical_id",
+        "relative_path",
+        "pin",
+        "portability_class",
+        "required",
+        "availability_status"
+      ],
+      "properties": {
+        "logical_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "repository_logical_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\\\]+$"
+        },
+        "pin": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical Git pin such as repository@commit/relative-path. Not an absolute Windows path."
+        },
+        "portability_class": {
+          "type": "string",
+          "enum": ["P1", "P2", "P3", "P4", "P5", "P6"]
+        },
+        "required": { "type": "boolean" },
+        "availability_status": {
+          "type": "string",
+          "enum": ["declared", "present", "missing", "not_inspected"]
+        }
+      }
+    },
+    "path_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logical_id", "source_absolute_path"],
+      "properties": {
+        "logical_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Logical repository or registry identity being mapped."
+        },
+        "source_absolute_path": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "description": "Operational source absolute path metadata only. Never part of semantic identity. Destination target paths are supplied at preflight time."
+        }
+      }
+    },
+    "machine_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logical_id",
+        "configuration_class",
+        "portability_class",
+        "required"
+      ],
+      "properties": {
+        "logical_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "configuration_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "portability_class": { "const": "P5" },
+        "required": { "const": false }
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "portability_class"],
+      "properties": {
+        "item": { "type": "string", "minLength": 1 },
+        "portability_class": { "const": "P6" }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "manifest_is_not_restore_authorization",
+        "manifest_is_not_execution_authorization",
+        "manifest_is_not_evidence_admission",
+        "manifest_is_not_truth_verification",
+        "does_not_claim_weaver_authorization",
+        "does_not_claim_stage6_authority",
+        "does_not_claim_replay_authorization",
+        "absolute_path_is_not_semantic_identity",
+        "destination_ready_is_not_automatic_authorization",
+        "manifest_is_not_a_migration_bundle"
+      ],
+      "properties": {
+        "manifest_is_not_restore_authorization": { "const": true },
+        "manifest_is_not_execution_authorization": { "const": true },
+        "manifest_is_not_evidence_admission": { "const": true },
+        "manifest_is_not_truth_verification": { "const": true },
+        "does_not_claim_weaver_authorization": { "const": true },
+        "does_not_claim_stage6_authority": { "const": true },
+        "does_not_claim_replay_authorization": { "const": true },
+        "absolute_path_is_not_semantic_identity": { "const": true },
+        "destination_ready_is_not_automatic_authorization": { "const": true },
+        "manifest_is_not_a_migration_bundle": { "const": true }
+      }
+    }
+  }
+}

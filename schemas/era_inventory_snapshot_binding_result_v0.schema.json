@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/era_inventory_snapshot_binding_result_v0.schema.json",
+  "title": "VECTOR ERA Inventory Snapshot Binding Result v0",
+  "description": "AI_Lab-local, structural, nonauthorizing JSON Schema (draft-07) for one pinned local ERA inventory-row binding result. Schema identity: era_inventory_snapshot_binding_result_v0 / schema_version 0. PINNED_LOCAL_MANIFEST_ROW_CORRESPONDENCE_PASSED means only that caller-selected manifest bytes match the caller pin, the requested row exists uniquely in those bytes, and accepted IG-01-A correspondence passes for that row and the explicitly supplied bytes/CAD fields. Schema-valid does NOT mean ERA Git provenance, ERA authenticity, ERA truth, source-file loading, review/admission, Chronicle admission, provenance verified, bridge admissible, CAD ingestion, execution, or Stage 6. This schema does NOT admit ERA, mutate CAD, verify provenance, or authorize a bridge. bridge_posture is frozen at BRIDGE_INADMISSIBLE. verified is not an authorized positive field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "disposition",
+    "manifest",
+    "selected_inventory_id",
+    "correspondence_result",
+    "bridge_posture",
+    "not_checked",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "era_inventory_snapshot_binding_result_v0",
+      "description": "Executable schema identity for this AI_Lab-local binding result only."
+    },
+    "schema_version": {
+      "const": 0,
+      "description": "Artifact schema_version. Integer 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "ERAInventorySnapshotBindingResult",
+      "description": "Structural class of one pinned local ERA inventory-row binding result. Not provenance verification. Not ERA admission. Not CAD mutation. Not execution permission."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "MANIFEST_UNREADABLE",
+        "MANIFEST_HASH_MISMATCH",
+        "MANIFEST_MALFORMED",
+        "INVENTORY_ID_NOT_FOUND",
+        "INVENTORY_ID_AMBIGUOUS",
+        "CORRESPONDENCE_FAILED",
+        "PINNED_LOCAL_MANIFEST_ROW_CORRESPONDENCE_PASSED"
+      ],
+      "description": "Fail-closed binding disposition. VERIFIED, AUTHENTIC, ADMITTED, BRIDGE_ADMISSIBLE, FORWARDABLE, and EXECUTABLE are not authorized values."
+    },
+    "manifest": {
+      "$ref": "#/definitions/manifest"
+    },
+    "selected_inventory_id": {
+      "type": ["string", "null"],
+      "description": "Uniquely selected inventory_id from the pinned local manifest bytes, or null when no trusted unique row was selected."
+    },
+    "correspondence_result": {
+      "description": "Accepted-style IG-01-A correspondence result, unmodified, when IG-01-A is invoked. Null when the binder does not invoke IG-01-A.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema_id",
+            "schema_version",
+            "artifact_class",
+            "disposition",
+            "checks",
+            "bridge_posture",
+            "not_checked",
+            "non_claims",
+            "presented"
+          ]
+        }
+      ]
+    },
+    "bridge_posture": {
+      "const": "BRIDGE_INADMISSIBLE",
+      "description": "Frozen bridge posture. This result never establishes BRIDGE_ADMISSIBLE."
+    },
+    "not_checked": {
+      "const": [
+        "ERA Git HEAD / commit provenance",
+        "ERA remote provenance",
+        "selected source file path existence",
+        "selected source file bytes on disk",
+        "review_status authority",
+        "external authenticity",
+        "Chronicle admission",
+        "CAD persistence",
+        "runtime execution"
+      ],
+      "description": "Planes this binding check does not examine. Presence of this list is not a deferred positive check."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    }
+  },
+  "definitions": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caller-selected manifest path and SHA-256 pin/observation only. Not Git provenance. Not ERA authenticity.",
+      "required": [
+        "path",
+        "expected_sha256",
+        "observed_sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": ["string", "null"]
+        },
+        "expected_sha256": {
+          "type": ["string", "null"]
+        },
+        "observed_sha256": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "does_not_claim_git_commit_provenance",
+        "does_not_claim_era_authenticity",
+        "does_not_claim_era_truth",
+        "does_not_claim_human_review_admission",
+        "does_not_claim_chronicle_admission",
+        "does_not_claim_provenance_verified",
+        "does_not_claim_bridge_admissible",
+        "does_not_claim_cad_runtime_ingestion",
+        "does_not_claim_execution",
+        "does_not_claim_stage6",
+        "does_not_modify_era",
+        "does_not_modify_cad"
+      ],
+      "properties": {
+        "does_not_claim_git_commit_provenance": {
+          "const": true
+        },
+        "does_not_claim_era_authenticity": {
+          "const": true
+        },
+        "does_not_claim_era_truth": {
+          "const": true
+        },
+        "does_not_claim_human_review_admission": {
+          "const": true
+        },
+        "does_not_claim_chronicle_admission": {
+          "const": true
+        },
+        "does_not_claim_provenance_verified": {
+          "const": true
+        },
+        "does_not_claim_bridge_admissible": {
+          "const": true
+        },
+        "does_not_claim_cad_runtime_ingestion": {
+          "const": true
+        },
+        "does_not_claim_execution": {
+          "const": true
+        },
+        "does_not_claim_stage6": {
+          "const": true
+        },
+        "does_not_modify_era": {
+          "const": true
+        },
+        "does_not_modify_cad": {
+          "const": true
+        }
+      }
+    }
+  }
+}

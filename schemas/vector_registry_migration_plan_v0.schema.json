@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_registry_migration_plan_v0.schema.json",
+  "title": "VECTOR Registry Migration Plan v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one VECTOR Registry Migration Plan / Preflight Result v0. Schema identity: vector-registry-migration-plan-v0 / schema_version 0. A plan may report MIGRATION_READY; that is not write authorization, evidence admission, truth, Weaver invocation, or Stage 6. Source bytes remain immutable. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "plan_id",
+    "locator",
+    "disposition",
+    "classification",
+    "catalog_id",
+    "source",
+    "target",
+    "adapter",
+    "collision",
+    "reasons",
+    "automatic_migration",
+    "source_bytes_immutable",
+    "source_retained",
+    "overwrite",
+    "production_migration_executed",
+    "downgrade",
+    "backup_preserves_source_bytes",
+    "migration_creates_new_versioned_bytes",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered",
+    "network_used",
+    "source_mutated",
+    "git_mutated"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-registry-migration-plan-v0",
+      "description": "Executable schema identity for this Migration Plan v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_registry_migration_plan",
+      "description": "Structural class of one read-only migration plan. Not a migrated artifact. Not write permission."
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^vrmp-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from path-independent semantic content. Not a UUID. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-registry-migration-plan-local-v0:vrmp-v0-[0-9a-f]{32}$",
+      "description": "Stable local plan locator. Does not encode a machine-specific absolute path."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "MIGRATION_NOT_REQUIRED",
+        "MIGRATION_READY",
+        "MIGRATION_HOLD",
+        "MIGRATION_REJECT"
+      ]
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "VERSION_CURRENT",
+        "VERSION_SUPPORTED_LEGACY",
+        "VERSION_MIGRATION_AVAILABLE",
+        "VERSION_MIGRATION_REQUIRED",
+        "VERSION_FUTURE_UNKNOWN",
+        "VERSION_INCOMPATIBLE",
+        "VERSION_UNRESOLVED"
+      ]
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^vrvr-v0-[0-9a-f]{32}$"
+    },
+    "source": { "$ref": "#/definitions/identity_ref" },
+    "target": {
+      "oneOf": [
+        { "$ref": "#/definitions/identity_ref" },
+        { "type": "null" }
+      ]
+    },
+    "adapter": {
+      "oneOf": [
+        { "$ref": "#/definitions/adapter_ref" },
+        { "type": "null" }
+      ]
+    },
+    "collision": { "$ref": "#/definitions/collision" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "automatic_migration": { "const": false },
+    "source_bytes_immutable": { "const": true },
+    "source_retained": { "const": true },
+    "overwrite": { "const": false },
+    "production_migration_executed": { "const": false },
+    "downgrade": { "const": false },
+    "backup_preserves_source_bytes": { "const": true },
+    "migration_creates_new_versioned_bytes": { "const": true },
+    "limitations": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "non_claims": { "$ref": "#/definitions/non_claims" },
+    "truth_verified": { "const": false },
+    "evidence_admitted": { "const": false },
+    "execution_authorized": { "const": false },
+    "weaver_invocation_authorized": { "const": false },
+    "stage6_entered": { "const": false },
+    "network_used": { "const": false },
+    "source_mutated": { "const": false },
+    "git_mutated": { "const": false }
+  },
+  "definitions": {
+    "identity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_class",
+        "schema_id",
+        "schema_version",
+        "artifact_id",
+        "sha256"
+      ],
+      "properties": {
+        "artifact_class": { "type": ["string", "null"], "minLength": 1 },
+        "schema_id": { "type": ["string", "null"], "minLength": 1 },
+        "schema_version": { "type": ["string", "null"], "minLength": 1 },
+        "artifact_id": { "type": ["string", "null"], "minLength": 1 },
+        "sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "adapter_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_id",
+        "adapter_version",
+        "lossy_status",
+        "deterministic_transform_id"
+      ],
+      "properties": {
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "lossy_status": { "const": "LOSSLESS_ONLY" },
+        "deterministic_transform_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "collision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "existing_sha256"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["none", "same_bytes", "different_bytes"]
+        },
+        "existing_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preflight_is_not_migration_authorization",
+        "ready_is_not_execution_authorization",
+        "does_not_admit_evidence",
+        "does_not_verify_truth",
+        "does_not_overwrite_source",
+        "does_not_delete_source",
+        "does_not_invoke_weaver",
+        "does_not_enter_stage6",
+        "does_not_use_network",
+        "does_not_mutate_git"
+      ],
+      "properties": {
+        "preflight_is_not_migration_authorization": { "const": true },
+        "ready_is_not_execution_authorization": { "const": true },
+        "does_not_admit_evidence": { "const": true },
+        "does_not_verify_truth": { "const": true },
+        "does_not_overwrite_source": { "const": true },
+        "does_not_delete_source": { "const": true },
+        "does_not_invoke_weaver": { "const": true },
+        "does_not_enter_stage6": { "const": true },
+        "does_not_use_network": { "const": true },
+        "does_not_mutate_git": { "const": true }
+      }
+    }
+  }
+}

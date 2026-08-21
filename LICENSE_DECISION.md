@@ -1,0 +1,43 @@
+# License decision record
+
+**Status:** `OWNER_SELECTED_APACHE_2_0`  
+**Decision date:** 2026-08-21  
+**Applies to:** this fresh Public VECTOR repository only (`chrono-vector/vector-core`)
+
+The Repository Owner selected **Apache License 2.0** for Public VECTOR v0 on 2026-08-21.
+
+This file is a historical/publication decision record. It is not a substitute for [`LICENSE`](LICENSE). The grant is the Apache License 2.0 text in `LICENSE`.
+
+## Scope of this decision
+
+- This decision licenses the sanitized Public VECTOR v0 reference tree in this repository under Apache-2.0.
+- It does **not** automatically relicense Weaver Forge, Runtime Governance, Chronicle, CAD, ERA, or private `vector-project`.
+- Copied/redistributed material in this tree is included only where the Owner has licensing authority and the material is compatible with Apache-2.0.
+- Satellite repositories remain separately governed pending later Owner decisions.
+
+## What remains separately governed
+
+| Surface | Standing after this publication |
+| --- | --- |
+| private `vector-project` | remains PRIVATE; not relicensed by this repository |
+| `cad-vortex` satellite repository | remains PRIVATE; the path-independent copy in this tree is licensed here only |
+| `weaver-forge` | remains separately governed; SPDX alignment deferred |
+| `vector-runtime-governance` | remains separately governed; SPDX alignment deferred |
+| `vector-signal-chronicle` | remains separately governed; `signals/` is not included here |
+| ERA (`external-research-archive`) | remains PRIVATE; dumps are not included |
+
+## Classification used in `PUBLIC_EXPORT_MANIFEST.json`
+
+| Class | Meaning in this published tree |
+| --- | --- |
+| `OWNER_LICENSED_APACHE_2_0` | Owner-authored/controlled material previously lacking SPDX, now licensed Apache-2.0 **in this Public VECTOR repository only** |
+| `OWNER_ORIGINAL_CLEAR` | New public glue written for the Public VECTOR tree and licensed Apache-2.0 with this repository |
+| `EXISTING_PUBLIC_REPO_CLEAR` | Owner-authored material already on a public Owner repo; copied here under Owner authority. The source repository itself is **not** declared Apache-2.0 by this copy |
+| `THIRD_PARTY_LICENSE_CLEAR_WITH_NOTICE` | Not used for vendored files (none vendored). `jsonschema` is a dependency only; see `NOTICE` |
+| `THIRD_PARTY_LICENSE_REQUIRES_ACTION` | Not present |
+| `RIGHTS_UNCLEAR_DO_NOT_EXPORT` | Excluded |
+| `PRIVATE_OPERATIONAL_DO_NOT_EXPORT` | Excluded |
+
+## Historical note
+
+The 2026-08-21 candidate package recorded `LICENSE_DECISION_REQUIRED` and compared Apache-2.0, MIT, dual documentation licensing, and all-rights-reserved. Independent review concluded the candidate was ready pending Owner license/publication decision. The Owner then selected Apache-2.0 for this fresh Public VECTOR repository.

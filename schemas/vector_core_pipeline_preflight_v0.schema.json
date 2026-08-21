@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_core_pipeline_preflight_v0.schema.json",
+  "title": "VECTOR Core Pipeline Preflight Result v0",
+  "description": "AI_Lab-local, structural, in-memory JSON Schema (draft-07) for one VECTOR Core Pipeline Preflight Result v0. Schema identity: vector-core-pipeline-preflight-v0 / schema_version 0. Preflight readiness is not execution authority, evidence admission, truth verification, Weaver invocation, or Stage 6. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "preflight_result_id",
+    "locator",
+    "disposition",
+    "stop",
+    "checks",
+    "artifact_checks",
+    "reasons",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authority_granted",
+    "weaver_invocation_authorized",
+    "chronicle_mutation_authorized",
+    "stage6_entered",
+    "network_used",
+    "repository_mutated",
+    "replay_executed"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-core-pipeline-preflight-v0",
+      "description": "Executable schema identity for this Core Pipeline Preflight Result v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_core_pipeline_preflight_result",
+      "description": "Structural class of one read-only operator preflight result. Not execution permission."
+    },
+    "preflight_result_id": {
+      "type": "string",
+      "pattern": "^vpf-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-core-pipeline-preflight-local-v0:vpf-v0-[0-9a-f]{32}$",
+      "description": "Stable in-memory result locator. Identifies one immutable preflight result. Does not encode a machine-specific absolute path."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "PREFLIGHT_READY",
+        "PREFLIGHT_HOLD",
+        "PREFLIGHT_REJECT"
+      ],
+      "description": "Bounded preflight disposition. PREFLIGHT_READY still requires human authorization before any later Core execution. TRUTH_VERIFIED, EVIDENCE_ACCEPTED, EXECUTION_APPROVED, and STAGE6_COMPLETE are not authorized."
+    },
+    "stop": {
+      "type": "string",
+      "minLength": 1,
+      "description": "When disposition is PREFLIGHT_READY, stop is HUMAN AUTHORIZATION STILL REQUIRED. Otherwise stop equals disposition."
+    },
+    "checks": {
+      "$ref": "#/definitions/checks"
+    },
+    "artifact_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifact_check"
+      },
+      "description": "Per-artifact existence, content-address, and schema-identity checks in request order."
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Fail-closed diagnostic reasons. Empty when every required check passed."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Frozen limitations of Core Pipeline Preflight v0."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    },
+    "truth_verified": {
+      "const": false,
+      "description": "A preflight result cannot certify external truth."
+    },
+    "evidence_admitted": {
+      "const": false,
+      "description": "A preflight result cannot admit evidence."
+    },
+    "execution_authority_granted": {
+      "const": false,
+      "description": "A preflight result cannot grant execution authority."
+    },
+    "weaver_invocation_authorized": {
+      "const": false,
+      "description": "A preflight result cannot authorize Weaver invocation."
+    },
+    "chronicle_mutation_authorized": {
+      "const": false,
+      "description": "A preflight result cannot authorize Chronicle mutation."
+    },
+    "stage6_entered": {
+      "const": false,
+      "description": "A preflight result cannot enter Stage 6."
+    },
+    "network_used": {
+      "const": false,
+      "description": "Core Pipeline Preflight v0 cannot use the network."
+    },
+    "repository_mutated": {
+      "const": false,
+      "description": "Core Pipeline Preflight v0 cannot mutate repositories."
+    },
+    "replay_executed": {
+      "const": false,
+      "description": "Core Pipeline Preflight v0 cannot execute replay."
+    }
+  },
+  "definitions": {
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pin_validation",
+        "local_artifact_existence",
+        "local_artifact_content_address",
+        "local_artifact_schema_structure",
+        "human_gate_preservation",
+        "no_network_enforcement",
+        "no_repository_mutation_enforcement",
+        "stage6_exclusion"
+      ],
+      "properties": {
+        "pin_validation": { "$ref": "#/definitions/check_entry" },
+        "local_artifact_existence": { "$ref": "#/definitions/check_entry" },
+        "local_artifact_content_address": { "$ref": "#/definitions/check_entry" },
+        "local_artifact_schema_structure": { "$ref": "#/definitions/check_entry" },
+        "human_gate_preservation": { "$ref": "#/definitions/check_entry" },
+        "no_network_enforcement": { "$ref": "#/definitions/check_entry" },
+        "no_repository_mutation_enforcement": { "$ref": "#/definitions/check_entry" },
+        "stage6_exclusion": { "$ref": "#/definitions/check_entry" }
+      }
+    },
+    "check_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "matched"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["passed", "failed", "not_checked"]
+        },
+        "matched": { "type": "boolean" }
+      }
+    },
+    "artifact_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_class",
+        "path",
+        "existence",
+        "content_address",
+        "schema_structure"
+      ],
+      "properties": {
+        "artifact_class": {
+          "type": "string",
+          "enum": [
+            "vector_decision_process_result",
+            "vector_verification_result_record",
+            "vector_replay_contract",
+            "vector_weaver_handoff_request",
+            "vector_replay_execution_result"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "existence": { "$ref": "#/definitions/check_entry" },
+        "content_address": { "$ref": "#/definitions/check_entry" },
+        "schema_structure": { "$ref": "#/definitions/check_entry" }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "preflight_ready_is_not_execution_authority",
+        "does_not_admit_evidence",
+        "does_not_verify_truth",
+        "does_not_execute_replay",
+        "does_not_invoke_weaver",
+        "does_not_mutate_chronicle",
+        "does_not_enter_stage6",
+        "does_not_use_network",
+        "does_not_mutate_repository",
+        "does_not_replace_core_01_through_core_05"
+      ],
+      "properties": {
+        "preflight_ready_is_not_execution_authority": { "const": true },
+        "does_not_admit_evidence": { "const": true },
+        "does_not_verify_truth": { "const": true },
+        "does_not_execute_replay": { "const": true },
+        "does_not_invoke_weaver": { "const": true },
+        "does_not_mutate_chronicle": { "const": true },
+        "does_not_enter_stage6": { "const": true },
+        "does_not_use_network": { "const": true },
+        "does_not_mutate_repository": { "const": true },
+        "does_not_replace_core_01_through_core_05": { "const": true }
+      }
+    }
+  }
+}

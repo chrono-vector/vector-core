@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/chronicle_decision_input_reference_v0.schema.json",
+  "title": "VECTOR Human-Selected Chronicle Decision-Input Reference v0",
+  "description": "AI_Lab-local, structural, noncanonical, nonauthorizing JSON Schema (draft-07) for one human-selected Chronicle decision-input reference. Schema identity: vector-chronicle-decision-input-reference-v0 / schema_version 0. selection_reference_id is only an AI_Lab-local tracking identity for one human-selected Chronicle input reference. It is NOT a Chronicle ID, Observer approval, validation admission, verified evidence ID, Decision Trace ID, or execution ID. Schema-valid does NOT mean true, verified, approved, admitted, forwardable, or executable. Successful validation proves only structural conformance to vector-chronicle-decision-input-reference-v0. Path plus commit is a recorded locator, not verified archive authenticity. This schema does NOT admit Chronicle material, emit Decision Trace, authorize execution, or read Chronicle files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "selection_reference_id",
+    "chronicle_repository",
+    "chronicle_commit",
+    "relative_path",
+    "reference_kind",
+    "provenance_status",
+    "owner_or_authorized_selector",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-chronicle-decision-input-reference-v0",
+      "description": "Executable schema identity for this AI_Lab-local selection/input representation only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "human_selected_chronicle_decision_input_reference",
+      "description": "Structural class of one human-selected Chronicle input reference. Not Decision Trace. Not Chronicle admission. Not execution permission."
+    },
+    "selection_reference_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "description": "Caller-supplied AI_Lab-local tracking identity for one human-selected Chronicle input reference. NOT a Chronicle ID, Observer approval, validation admission, verified evidence ID, Decision Trace ID, or execution ID. Not globally unique by this schema. Not derived from Chronicle or Decision Trace."
+    },
+    "chronicle_repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Caller-supplied Chronicle repository identity. Recorded locator only. Not verified by this schema."
+    },
+    "chronicle_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "Exact Chronicle commit as a recorded locator. Not checked for existence. Not archive authenticity."
+    },
+    "relative_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "allOf": [
+        {
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+        },
+        {
+          "not": {
+            "pattern": "(^|/)\\.\\.(/|$)"
+          }
+        },
+        {
+          "not": {
+            "pattern": "(^|/)\\.(/|$)"
+          }
+        }
+      ],
+      "description": "Chronicle-relative POSIX path recorded at selection time. Unsafe absolute paths and traversal are rejected structurally, without filesystem access. Recorded locator only; files are not opened or parsed."
+    },
+    "reference_kind": {
+      "type": "string",
+      "enum": ["observation", "interpretation"],
+      "description": "Caller-declared kind of the selected material. Interpretive Chronicle material must not silently become observation."
+    },
+    "provenance_status": {
+      "type": "string",
+      "enum": ["claimed", "not_checked"],
+      "description": "Recorded provenance posture of the locator. verified is not authorized. This field does not prove authenticity."
+    },
+    "owner_or_authorized_selector": {
+      "const": true,
+      "description": "Caller assertion that selection was performed by the Repository Owner or a human explicitly authorized by the Owner. Not authentication. Not an identity system. false or missing is invalid."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Optional subpart / passage locator. Recorded only. Not Markdown parsing. Known interpretation sections must not be labeled observation."
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Optional human selection rationale. Interpretation only. Not proof."
+    },
+    "content_address": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Optional caller-supplied address of presented/selected bytes or quote. Not recomputed. Not ERA/archive verification. Not source authenticity."
+    },
+    "content_address_algorithm": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Optional caller-supplied algorithm label for content_address. Required if content_address is present. Not recomputation."
+    }
+  },
+  "dependencies": {
+    "content_address": ["content_address_algorithm"],
+    "content_address_algorithm": ["content_address"]
+  },
+  "definitions": {
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid. Not a general policy engine.",
+      "required": [
+        "does_not_claim_chronicle_truth",
+        "does_not_claim_observer_approval",
+        "does_not_claim_validation_admission",
+        "does_not_claim_verified_provenance",
+        "does_not_claim_era_archive_verification",
+        "does_not_claim_decision_trace_admission",
+        "does_not_claim_execution_permission"
+      ],
+      "properties": {
+        "does_not_claim_chronicle_truth": {
+          "const": true
+        },
+        "does_not_claim_observer_approval": {
+          "const": true
+        },
+        "does_not_claim_validation_admission": {
+          "const": true
+        },
+        "does_not_claim_verified_provenance": {
+          "const": true
+        },
+        "does_not_claim_era_archive_verification": {
+          "const": true
+        },
+        "does_not_claim_decision_trace_admission": {
+          "const": true
+        },
+        "does_not_claim_execution_permission": {
+          "const": true
+        }
+      }
+    }
+  }
+}

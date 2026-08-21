@@ -1,0 +1,210 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_decision_process_result_v0.schema.json",
+  "title": "VECTOR Decision Process Result v0",
+  "description": "AI_Lab-local, structural, noncanonical, nonauthorizing JSON Schema (draft-07) for one VECTOR Decision Process v0 result. Schema identity: vector-decision-process-result-v0 / schema_version 0. Decision Process v0 is a bounded deterministic decision-proposal layer, not an autonomous execution authority. Schema-valid does NOT mean true, verified, approved, admitted, forwardable, or executable. Successful validation proves only structural conformance to vector-decision-process-result-v0. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "result_id",
+    "chronicle_input_reference_identity",
+    "decision_purpose",
+    "requested_use",
+    "disposition",
+    "reasons",
+    "process_basis",
+    "human_final_decision_required",
+    "execution_authorized",
+    "evidence_admitted",
+    "replay_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered",
+    "non_claims",
+    "limitations"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-decision-process-result-v0",
+      "description": "Executable schema identity for this Decision Process v0 result only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no production claim; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_decision_process_result",
+      "description": "Structural class of one Decision Process v0 result. Not Decision Trace. Not evidence admission. Not execution permission."
+    },
+    "result_id": {
+      "type": "string",
+      "pattern": "^dprv0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic input. Not a UUID. Not derived from wall-clock time."
+    },
+    "chronicle_input_reference_identity": {
+      "$ref": "#/definitions/chronicle_input_reference_identity"
+    },
+    "decision_purpose": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Caller-supplied decision purpose. Empty string means absent/ambiguous purpose. Not proof."
+    },
+    "requested_use": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Caller-supplied requested bounded use. Empty string means absent/ambiguous requested use. Unsupported or forbidden tokens are recorded and cause REJECT."
+    },
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "PROPOSE_REFERENCE_AS_BOUNDED_OBSERVATION_INPUT",
+        "HOLD_FOR_HUMAN_CLARIFICATION",
+        "REJECT_INPUT_REFERENCE"
+      ],
+      "description": "Bounded Decision Process v0 disposition vocabulary. APPROVE_EXECUTION, VERIFIED_TRUE, EVIDENCE_ADMITTED, REPLAY_APPROVED, and WEAVER_APPROVED are not authorized."
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Deterministic inspectable reasons. Not chain-of-thought. Not semantic truth."
+    },
+    "process_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Explicit structured facts used. The process may not infer observation-content truth, evidence sufficiency, or executable safety."
+    },
+    "human_final_decision_required": {
+      "const": true,
+      "description": "Human final authority remains outside the process. This flag cannot be false."
+    },
+    "execution_authorized": {
+      "const": false,
+      "description": "Decision Process v0 cannot authorize execution."
+    },
+    "evidence_admitted": {
+      "const": false,
+      "description": "Decision Process v0 cannot admit evidence."
+    },
+    "replay_authorized": {
+      "const": false,
+      "description": "Decision Process v0 cannot authorize replay."
+    },
+    "weaver_invocation_authorized": {
+      "const": false,
+      "description": "Decision Process v0 cannot authorize Weaver invocation."
+    },
+    "stage6_entered": {
+      "const": false,
+      "description": "Decision Process v0 cannot enter Stage 6."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Frozen limitations of Decision Process v0."
+    }
+  },
+  "definitions": {
+    "chronicle_input_reference_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Recorded locator/reference identity copied from the caller-supplied IG-03-B object. Not verified archive authenticity.",
+      "properties": {
+        "selection_reference_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "chronicle_repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "chronicle_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "reference_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_or_authorized_selector": {
+          "type": "boolean"
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "content_address": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "content_address_algorithm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "does_not_claim_chronicle_truth",
+        "does_not_claim_verified_provenance",
+        "does_not_claim_evidence_admission",
+        "does_not_claim_execution_permission",
+        "does_not_claim_replay_authorization",
+        "does_not_claim_weaver_authorization",
+        "does_not_claim_stage6_authority",
+        "does_not_evaluate_observation_content_truth",
+        "human_final_decision_required_is_not_human_approval"
+      ],
+      "properties": {
+        "does_not_claim_chronicle_truth": { "const": true },
+        "does_not_claim_verified_provenance": { "const": true },
+        "does_not_claim_evidence_admission": { "const": true },
+        "does_not_claim_execution_permission": { "const": true },
+        "does_not_claim_replay_authorization": { "const": true },
+        "does_not_claim_weaver_authorization": { "const": true },
+        "does_not_claim_stage6_authority": { "const": true },
+        "does_not_evaluate_observation_content_truth": { "const": true },
+        "human_final_decision_required_is_not_human_approval": { "const": true }
+      }
+    }
+  }
+}

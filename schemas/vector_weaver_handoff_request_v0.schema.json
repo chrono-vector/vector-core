@@ -1,0 +1,430 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_weaver_handoff_request_v0.schema.json",
+  "title": "VECTOR Weaver Handoff Request v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one VECTOR → Weaver Handoff Request v0. Schema identity: vector-weaver-handoff-request-v0 / schema_version 0. A Weaver Handoff Request may be ready for human authorization while Weaver invocation remains explicitly unauthorized. Schema-valid does NOT mean human-authorized, Weaver-invoked, replay-executed, truth-verified, evidence-admitted, or Stage 6. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "request_id",
+    "locator",
+    "target_system",
+    "requested_operation",
+    "pre_handoff_envelope",
+    "decision_trace",
+    "verification_result_reference",
+    "replay_contract_reference",
+    "replay_eligibility",
+    "payload_manifest",
+    "readiness",
+    "authority",
+    "limitations",
+    "non_claims"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-weaver-handoff-request-v0",
+      "description": "Executable schema identity for this Weaver Handoff Request v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_weaver_handoff_request",
+      "description": "Structural class of one explicit Weaver handoff-request. Not Weaver invocation. Not human authorization."
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^vwh-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from semantic content. Not a UUID. Not derived from wall-clock time. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-weaver-handoff-local-v0:vwh-v0-[0-9a-f]{32}$",
+      "description": "Stable local request locator. Identifies one immutable request. Does not encode a machine-specific absolute path. Resolution requires an explicit handoff_root."
+    },
+    "target_system": {
+      "const": "WEAVER_FORGE",
+      "description": "Logical Weaver target identity. Not a repository path. Not an invocation."
+    },
+    "requested_operation": {
+      "const": "INDEPENDENT_REVIEW_OF_VECTOR_PREHANDOFF_PACKAGE",
+      "description": "The only v0 operation. Not auto-execution. Not Weaver invocation."
+    },
+    "pre_handoff_envelope": {
+      "$ref": "#/definitions/pre_handoff_envelope"
+    },
+    "decision_trace": {
+      "$ref": "#/definitions/decision_trace"
+    },
+    "verification_result_reference": {
+      "$ref": "#/definitions/verification_result_reference"
+    },
+    "replay_contract_reference": {
+      "$ref": "#/definitions/replay_contract_reference"
+    },
+    "replay_eligibility": {
+      "$ref": "#/definitions/replay_eligibility"
+    },
+    "payload_manifest": {
+      "$ref": "#/definitions/payload_manifest"
+    },
+    "readiness": {
+      "$ref": "#/definitions/readiness"
+    },
+    "authority": {
+      "$ref": "#/definitions/authority"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Frozen limitations of Weaver Handoff Control v0."
+    },
+    "non_claims": {
+      "$ref": "#/definitions/non_claims"
+    }
+  },
+  "definitions": {
+    "pre_handoff_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Identity/content binding to an existing IG-06 pre-handoff envelope. Not a Weaver receipt.",
+      "required": [
+        "envelope_id",
+        "record_class",
+        "envelope_scope",
+        "envelope_disposition",
+        "content_sha256"
+      ],
+      "properties": {
+        "envelope_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_class": {
+          "const": "VerificationPreHandoffEnvelope"
+        },
+        "envelope_scope": {
+          "const": "pure_in_memory_verification_pre_handoff_v0"
+        },
+        "envelope_disposition": {
+          "type": "string",
+          "enum": [
+            "PRE_HANDOFF_ENVELOPE_ASSEMBLED",
+            "PRE_HANDOFF_ENVELOPE_REFUSED"
+          ]
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "decision_trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Identity/content binding to the Decision Trace. Not truth verification.",
+      "required": [
+        "decision_trace_id",
+        "content_sha256"
+      ],
+      "properties": {
+        "decision_trace_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "verification_result_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caller-supplied persisted Core-02 Verification Result identity. Not truth verification. Not evidence admission.",
+      "required": [
+        "record_id",
+        "locator",
+        "content_address",
+        "content_address_algorithm",
+        "structural_disposition"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "pattern": "^vvr-v0-[0-9a-f]{32}$"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^vector-verification-result-local-v0:vvr-v0-[0-9a-f]{32}$"
+        },
+        "content_address": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_address_algorithm": {
+          "const": "sha256"
+        },
+        "structural_disposition": {
+          "const": "STRUCTURAL_CHECK_PASSED"
+        }
+      }
+    },
+    "replay_contract_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Caller-supplied Core-03 Replay Contract identity. Not replay execution. Not replay authorization.",
+      "required": [
+        "replay_contract_id",
+        "locator",
+        "content_sha256"
+      ],
+      "properties": {
+        "replay_contract_id": {
+          "type": "string",
+          "pattern": "^vrc-v0-[0-9a-f]{32}$"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "^vector-replay-contract-local-v0:vrc-v0-[0-9a-f]{32}$"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "replay_eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Replay-eligibility disposition binding. Missing eligibility cannot become silent READY. Eligibility is not replay authorization.",
+      "required": [
+        "status",
+        "eligibility_disposition",
+        "replay_contract_id"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "present",
+            "missing"
+          ]
+        },
+        "eligibility_disposition": {
+          "type": "string",
+          "enum": [
+            "REPLAY_ELIGIBLE_BY_CONTRACT",
+            "REPLAY_NOT_ELIGIBLE",
+            "REPLAY_REQUIREMENTS_UNRESOLVED",
+            "MISSING"
+          ]
+        },
+        "replay_contract_id": {
+          "type": "string",
+          "pattern": "^$|^vrc-v0-[0-9a-f]{32}$"
+        }
+      }
+    },
+    "payload_manifest": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 5,
+      "description": "Deterministic, digest-bound payload manifest. Content-addressed. Noncanonical. Not admitted.",
+      "items": {
+        "$ref": "#/definitions/payload_manifest_entry"
+      }
+    },
+    "payload_manifest_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_class",
+        "artifact_id",
+        "content_sha256",
+        "canonical_status",
+        "admission_status"
+      ],
+      "properties": {
+        "artifact_class": {
+          "type": "string",
+          "enum": [
+            "verification_pre_handoff_envelope",
+            "decision_trace",
+            "vector_verification_result_record",
+            "vector_replay_contract",
+            "decision_trace_replay_eligibility_result"
+          ]
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_status": {
+          "const": "noncanonical"
+        },
+        "admission_status": {
+          "const": "not_admitted"
+        }
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Bounded readiness. Ready means only that a human can review the request. It does not authorize Weaver invocation.",
+      "required": [
+        "disposition",
+        "reasons",
+        "stop",
+        "human_handoff_authorization_required",
+        "human_handoff_authorized",
+        "weaver_invocation_authorized",
+        "execution_authorized",
+        "evidence_admitted",
+        "truth_verified",
+        "replay_execution_authorized",
+        "stage6_entered"
+      ],
+      "properties": {
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "READY_FOR_HUMAN_HANDOFF_AUTHORIZATION",
+            "HOLD_FOR_MISSING_HANDOFF_REQUIREMENT",
+            "REJECT_HANDOFF_REQUEST"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "human_handoff_authorization_required": {
+          "const": true
+        },
+        "human_handoff_authorized": {
+          "const": false
+        },
+        "weaver_invocation_authorized": {
+          "const": false
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "evidence_admitted": {
+          "const": false
+        },
+        "truth_verified": {
+          "const": false
+        },
+        "replay_execution_authorized": {
+          "const": false
+        },
+        "stage6_entered": {
+          "const": false
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Frozen authority invariants. Core-04 v0 must never set human handoff authorization or Weaver invocation authorization to true.",
+      "required": [
+        "human_handoff_authorization_required",
+        "human_handoff_authorized",
+        "weaver_invocation_authorized",
+        "execution_authorized",
+        "evidence_admitted",
+        "truth_verified",
+        "replay_execution_authorized",
+        "stage6_entered"
+      ],
+      "properties": {
+        "human_handoff_authorization_required": {
+          "const": true,
+          "description": "Human handoff authorization remains required even if readiness is READY_FOR_HUMAN_HANDOFF_AUTHORIZATION."
+        },
+        "human_handoff_authorized": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot grant human handoff authorization."
+        },
+        "weaver_invocation_authorized": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot authorize Weaver invocation."
+        },
+        "execution_authorized": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot authorize execution."
+        },
+        "evidence_admitted": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot admit evidence."
+        },
+        "truth_verified": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot certify external truth."
+        },
+        "replay_execution_authorized": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot authorize replay execution."
+        },
+        "stage6_entered": {
+          "const": false,
+          "description": "A Weaver Handoff Request cannot enter Stage 6."
+        }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Explicit structural non-claims. All flags are const true. They authorize nothing those statements forbid.",
+      "required": [
+        "pre_handoff_readiness_is_not_human_handoff_authorization",
+        "human_handoff_authorization_is_not_weaver_invocation",
+        "handoff_request_is_not_weaver_invocation",
+        "does_not_authorize_weaver_invocation",
+        "does_not_execute_replay",
+        "does_not_admit_evidence",
+        "does_not_verify_truth",
+        "does_not_enter_stage6",
+        "does_not_dispatch_automatically",
+        "does_not_mutate_ig06_envelope"
+      ],
+      "properties": {
+        "pre_handoff_readiness_is_not_human_handoff_authorization": { "const": true },
+        "human_handoff_authorization_is_not_weaver_invocation": { "const": true },
+        "handoff_request_is_not_weaver_invocation": { "const": true },
+        "does_not_authorize_weaver_invocation": { "const": true },
+        "does_not_execute_replay": { "const": true },
+        "does_not_admit_evidence": { "const": true },
+        "does_not_verify_truth": { "const": true },
+        "does_not_enter_stage6": { "const": true },
+        "does_not_dispatch_automatically": { "const": true },
+        "does_not_mutate_ig06_envelope": { "const": true }
+      }
+    }
+  }
+}

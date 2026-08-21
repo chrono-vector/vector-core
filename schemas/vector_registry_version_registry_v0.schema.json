@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/chrono-vector/vector-project/schemas/vector_registry_version_registry_v0.schema.json",
+  "title": "VECTOR Registry Version Catalog v0",
+  "description": "AI_Lab-local, structural, noncanonical JSON Schema (draft-07) for one VECTOR Registry Version Catalog v0. Schema identity: vector-registry-version-registry-v0 / schema_version 0. The catalog records supported schema versions, preferred versions, and registered adapters. Schema-valid does NOT mean migrated, admitted, true, replay-authorized, Weaver-authorized, executable, or Stage 6. Unknown future versions fail closed. Downgrade is not supported. This schema makes authority inflation structurally impossible for the boolean authority fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_class",
+    "catalog_id",
+    "locator",
+    "entries",
+    "limitations",
+    "non_claims",
+    "truth_verified",
+    "evidence_admitted",
+    "execution_authorized",
+    "weaver_invocation_authorized",
+    "stage6_entered",
+    "network_used",
+    "source_mutated",
+    "git_mutated",
+    "production_migration_executed",
+    "automatic_migration",
+    "downgrade_supported"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "vector-registry-version-registry-v0",
+      "description": "Executable schema identity for this Version Catalog v0 only."
+    },
+    "schema_version": {
+      "const": "0",
+      "description": "Artifact schema_version. String 0. Experimental / research only; no backward-compatibility promise."
+    },
+    "artifact_class": {
+      "const": "vector_registry_version_catalog",
+      "description": "Structural class of one version catalog. Not migration permission. Not execution permission."
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^vrvr-v0-[0-9a-f]{32}$",
+      "description": "Deterministic identity derived from path-independent semantic content. Not a UUID. Not an absolute path."
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^vector-registry-version-registry-local-v0:vrvr-v0-[0-9a-f]{32}$",
+      "description": "Stable local catalog locator. Does not encode a machine-specific absolute path."
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/entry" },
+      "description": "Deterministically ordered artifact-class version records."
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "non_claims": { "$ref": "#/definitions/non_claims" },
+    "truth_verified": { "const": false },
+    "evidence_admitted": { "const": false },
+    "execution_authorized": { "const": false },
+    "weaver_invocation_authorized": { "const": false },
+    "stage6_entered": { "const": false },
+    "network_used": { "const": false },
+    "source_mutated": { "const": false },
+    "git_mutated": { "const": false },
+    "production_migration_executed": { "const": false },
+    "automatic_migration": { "const": false },
+    "downgrade_supported": { "const": false }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_class",
+        "schema_id",
+        "version_encoding",
+        "supported_versions",
+        "preferred_version",
+        "legacy_versions",
+        "versions",
+        "read_compatibility",
+        "write_compatibility",
+        "migration_adapters",
+        "migration_direction",
+        "downgrade_allowed",
+        "source_bytes_immutable",
+        "unknown_future_version_policy",
+        "version_participates_in_semantic_identity",
+        "identity_rule",
+        "content_hash_rule",
+        "writer_module",
+        "validator_module",
+        "resolver_module",
+        "local_registry_class",
+        "canonical_schema_file"
+      ],
+      "properties": {
+        "artifact_class": { "type": "string", "minLength": 1 },
+        "schema_id": { "type": "string", "minLength": 1 },
+        "version_encoding": { "type": "string", "enum": ["string", "integer"] },
+        "supported_versions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "preferred_version": { "type": "string", "minLength": 1 },
+        "legacy_versions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "versions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/version_record" }
+        },
+        "read_compatibility": {
+          "type": "string",
+          "enum": ["EXACT_VERSION_ONLY", "SUPPORTED_LEGACY_READ"]
+        },
+        "write_compatibility": {
+          "type": "string",
+          "enum": ["PREFERRED_VERSION_ONLY"]
+        },
+        "migration_adapters": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/adapter" }
+        },
+        "migration_direction": {
+          "type": "string",
+          "enum": ["NONE", "FORWARD_ONLY"]
+        },
+        "downgrade_allowed": { "const": false },
+        "source_bytes_immutable": { "const": true },
+        "unknown_future_version_policy": { "const": "FAIL_CLOSED" },
+        "version_participates_in_semantic_identity": { "const": true },
+        "identity_rule": { "type": "string", "minLength": 1 },
+        "content_hash_rule": { "type": "string", "minLength": 1 },
+        "writer_module": { "type": ["string", "null"], "minLength": 1 },
+        "validator_module": { "type": ["string", "null"], "minLength": 1 },
+        "resolver_module": { "type": ["string", "null"], "minLength": 1 },
+        "local_registry_class": { "type": ["string", "null"], "minLength": 1 },
+        "canonical_schema_file": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "version_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "readable",
+        "writable",
+        "migration_required_before_write"
+      ],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["preferred", "legacy"] },
+        "readable": { "type": "boolean" },
+        "writable": { "type": "boolean" },
+        "migration_required_before_write": { "type": "boolean" }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_id",
+        "adapter_version",
+        "artifact_class",
+        "source_schema_id",
+        "source_version",
+        "target_schema_id",
+        "target_version",
+        "lossy_status",
+        "deterministic_transform_id",
+        "required_fields",
+        "forbidden_field_drops",
+        "identity_recompute_rule",
+        "identity_field",
+        "identity_prefix_template",
+        "authority_invariants",
+        "validation_before",
+        "validation_after"
+      ],
+      "properties": {
+        "adapter_id": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 },
+        "artifact_class": { "type": "string", "minLength": 1 },
+        "source_schema_id": { "type": "string", "minLength": 1 },
+        "source_version": { "type": "string", "minLength": 1 },
+        "target_schema_id": { "type": "string", "minLength": 1 },
+        "target_version": { "type": "string", "minLength": 1 },
+        "lossy_status": { "const": "LOSSLESS_ONLY" },
+        "deterministic_transform_id": { "type": "string", "minLength": 1 },
+        "required_fields": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "forbidden_field_drops": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "identity_recompute_rule": {
+          "const": "content_addressed_target_version"
+        },
+        "identity_field": { "type": "string", "minLength": 1 },
+        "identity_prefix_template": { "type": "string", "minLength": 1 },
+        "authority_invariants": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "validation_before": { "const": true },
+        "validation_after": { "const": true }
+      }
+    },
+    "non_claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog_is_not_migration_authorization",
+        "classification_is_not_execution_authorization",
+        "schema_valid_is_not_truth",
+        "migration_success_is_not_evidence_admission",
+        "version_compatibility_is_not_execution_authorization",
+        "does_not_claim_weaver_authorization",
+        "does_not_claim_stage6_authority",
+        "does_not_overwrite_source_bytes",
+        "does_not_invent_production_v1",
+        "absolute_path_is_not_semantic_identity"
+      ],
+      "properties": {
+        "catalog_is_not_migration_authorization": { "const": true },
+        "classification_is_not_execution_authorization": { "const": true },
+        "schema_valid_is_not_truth": { "const": true },
+        "migration_success_is_not_evidence_admission": { "const": true },
+        "version_compatibility_is_not_execution_authorization": { "const": true },
+        "does_not_claim_weaver_authorization": { "const": true },
+        "does_not_claim_stage6_authority": { "const": true },
+        "does_not_overwrite_source_bytes": { "const": true },
+        "does_not_invent_production_v1": { "const": true },
+        "absolute_path_is_not_semantic_identity": { "const": true }
+      }
+    }
+  }
+}

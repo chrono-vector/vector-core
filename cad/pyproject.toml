@@ -1,0 +1,17 @@
+[project]
+name = "cad-vortex"
+version = "0.1.0"
+description = "VECTOR Plane 2 external-observation intake and normalization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["cad_vortex*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
