@@ -1,5 +1,12 @@
 # VECTOR
 
+> **Repository Role — START HERE (public)**
+>
+> Sanitized Public VECTOR v0 reference architecture.
+> **Not** operational authorization, Evidence, Owner Acceptance, or current private implementation.
+> Governance / orientation → [vector-runtime-governance](https://github.com/chrono-vector/vector-runtime-governance).
+> Formal Owner / review / closeout records remain outside GitHub in the designated formal archive.
+
 **Current Public Reference:** [VECTOR Public Reference v0.1](PUBLIC_REFERENCE_V0_1.md) (`v0.1.1`)
 
 Owner-authorized initial publication completed at `v0.1.0`; current named Public Reference patch: `v0.1.1` (README/public-verification marker alignment). This repository is the sanitized Public VECTOR v0 reference tree authorized for publication on 2026-08-21. It is a public reference architecture. It is **not** operational authorization.
@@ -127,6 +134,7 @@ CAD satellite tests live under `cad/tests/` and use only the in-tree synthetic f
 | [`vector-runtime-governance`](https://github.com/chrono-vector/vector-runtime-governance) | Public constitutional / orientation surface. Does not execute. |
 | [`weaver-forge`](https://github.com/chrono-vector/weaver-forge) | Community receipts **and** VECTOR Package Ingress v0 (read-only). Public Core Apache-2.0 with documented exclusions. |
 | [`vector-signal-chronicle`](https://github.com/chrono-vector/vector-signal-chronicle) | Observation chronicle. Framework Apache-2.0; `signals/**` public but excluded from Apache-2.0 by default. |
+| Private implementation boundary | Private implementation / historical lineage repositories exist separately. They are not public references and are not the formal Owner archive. |
 
 ## Weaver Ingress (already public; not duplicated here)
 
